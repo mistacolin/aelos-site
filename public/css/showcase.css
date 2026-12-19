@@ -108,6 +108,11 @@ main.copy { max-width: none; width: auto; margin: 0; place-content: center start
   background: radial-gradient(60% 50% at 50% 50%, rgba(var(--glow-rgb), calc(var(--glow, 0.13) * var(--glow-screen) * var(--glow-page))), transparent 70%);
   touch-action: pan-y;
 }
+/* Hidden until showcase.js has sized and posed the phone, then faded in. */
+.stage { opacity: 0; }
+.stage.ready { opacity: 1; transition: opacity 0.45s ease; }
+@media (prefers-reduced-motion: reduce) { .stage.ready { transition: none; } }
+
 .rig, .phone, .screen, .tile { transform-style: preserve-3d; }
 .rig {
   --s: 1; --depth: 1; --rx: 14deg; --ry: -20deg;

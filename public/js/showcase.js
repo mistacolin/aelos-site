@@ -290,4 +290,6 @@ if (panelHost) buildPanel(panelHost, applySettings); else applySettings();
 if (frozen != null) { for (let t = 0; t < Number(frozen); t += 0.05) step(0.05, 0); camT = Number(frozen); }
 for (let i = 47; i >= 0; i--) history.push(seabed(WAVE_START + simT - i * 0.4));
 step(0, 0);
-requestAnimationFrame(frame);
+// The stage stays hidden (showcase.css) until the phone has its size, pose and first readings,
+// so it never shows unscaled while the page loads.
+requestAnimationFrame((now) => { frame(now); stage.classList.add('ready'); });
