@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aelos | Layered showcase (proof of concept)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#080b0f">
+<link rel="icon" href="/img/aelos-icon.webp" type="image/webp">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/showcase.css">
+</head>
+<body class="showcase">
+<div class="split">
+  <section class="copy">
+    <p class="label">Proof of concept</p>
+    <h1>Your boat, live.</h1>
+    <p class="lede">Wind, depth, speed and heading on the phone in your pocket. Move the pointer to look around, or tap the autopilot.</p>
+  </section>
+
+  <section class="stage" id="stage" aria-label="Animated preview of the Aelos gauges screen">
+    <div class="rig" id="rig">
+      <div class="ground"></div>
+      <div class="phone">
+        <div class="body" id="body"></div>
+
+        <div class="screen" id="screen" data-mode="STANDBY">
+          <!-- status bar + header -->
+          <div class="L status" style="--z:6"><span>9:41</span><span class="island"></span><span class="batt"><i></i></span></div>
+          <div class="L header" style="--z:22">
+            <span class="wordmark">AELOS</span>
+            <span class="chip"><i></i>Demo</span>
+            <span class="spacer"></span>
+            <span class="round"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M18 6l-1.6 1.6M7.6 16.4L6 18"/></svg></span>
+            <span class="round"><svg viewBox="0 0 24 24"><path d="M5 19h14M7.5 15.5l1-3.5 7-7 2.5 2.5-7 7z"/></svg></span>
+          </div>
+
+          <!-- wind compass: each part is its own depth layer -->
+          <svg class="L dial" style="--z:14" viewBox="-180 -180 360 360" id="dial-track"></svg>
+          <svg class="L dial" style="--z:24" viewBox="-180 -180 360 360" id="dial-sectors"></svg>
+          <svg class="L dial" style="--z:36" viewBox="-180 -180 360 360" id="dial-ticks"></svg>
+          <svg class="L dial" style="--z:44" viewBox="-180 -180 360 360" id="dial-boat">
+            <defs><linearGradient id="hull" x1="0" y1="-85" x2="0" y2="-14" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#9aa6b2"/><stop offset="0.4" stop-color="#9aa6b2"/><stop offset="1" stop-color="#9aa6b2" stop-opacity="0"/></linearGradient></defs>
+            <path d="M-36,-14 Q-33,-52 0,-85 Q33,-52 36,-14" fill="none" stroke="url(#hull)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+          </svg>
+          <svg class="L dial spin soft" style="--z:50" viewBox="-180 -180 360 360" id="mark-t">
+            <circle cx="0" cy="-141" r="10.5" fill="#f59324"/>
+            <text x="0.5" y="-136.3" text-anchor="middle" class="mark-letter t">T</text>
+          </svg>
+          <svg class="L dial spin hard" style="--z:58" viewBox="-180 -180 360 360" id="needle">
+            <path d="M0,-143 L16,-126 L0,-48 L-16,-126 Z" fill="#f4e000"/>
+            <text x="0.5" y="-111.6" text-anchor="middle" class="mark-letter a">A</text>
+          </svg>
+          <div class="L centre" style="--z:128"><div><b id="aws">17.5</b><u>kt</u></div><span>AWS</span></div>
+
+          <div class="L corner tl" style="--z:70"><span>TWD</span><div><b id="twd">090</b><sup>°</sup><sub>M</sub></div></div>
+          <div class="L corner tr" style="--z:70"><span>AWA</span><div><b id="awa">031</b><sup>°</sup><sub id="awa-side">S</sub></div></div>
+          <div class="L corner bl" style="--z:70"><span>TWS</span><div><b id="tws">13.2</b><u>kt</u></div></div>
+          <div class="L corner br" style="--z:70"><span>TWA</span><div><b id="twa">044</b><sup>°</sup><sub id="twa-side">S</sub></div></div>
+
+          <!-- value tiles -->
+          <div class="tile" style="--x:0">
+            <div class="L card" style="--z:18"><svg id="trend" viewBox="0 0 115 114" preserveAspectRatio="none">
+              <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1570ef" stop-opacity=".42"/><stop offset="1" stop-color="#1570ef" stop-opacity=".04"/></linearGradient></defs>
+              <path id="trend-fill" fill="url(#sea)"/><path id="trend-line" fill="none" stroke="#2e90fa" stroke-width="1.4"/></svg></div>
+            <div class="L cap" style="--z:36"><span>Depth</span><u>ft</u></div>
+            <div class="L big" style="--z:62"><b id="depth-v">30</b></div>
+            <div class="L foot" style="--z:36"><i id="depth-t">▼</i><span>↓<em id="depth-lo">30</em> ↑<em id="depth-hi">30</em></span></div>
+          </div>
+          <div class="tile" style="--x:1">
+            <div class="L card" style="--z:18"></div>
+            <div class="L cap" style="--z:36"><span>SOG</span><u>kt</u></div>
+            <div class="L big" style="--z:62"><b id="sog">5.9</b></div>
+            <div class="L foot" style="--z:36"><i id="sog-t">▲</i><span>↓<em id="sog-lo">5.9</em> ↑<em id="sog-hi">5.9</em></span></div>
+          </div>
+          <div class="tile" style="--x:2">
+            <div class="L card" style="--z:18"></div>
+            <div class="L cap" style="--z:36"><span>STW</span><u>kt</u></div>
+            <div class="L big" style="--z:62"><b id="stw">5.7</b></div>
+            <div class="L foot" style="--z:36"><i id="stw-t">▲</i><span>↓<em id="stw-lo">5.7</em> ↑<em id="stw-hi">5.7</em></span></div>
+          </div>
+
+          <!-- autopilot panel -->
+          <div class="L rudder" style="--z:16" id="rudder"><b class="fill"></b><i data-d="-20"></i><i data-d="-10"></i><i class="mid"></i><i data-d="10"></i><i data-d="20"></i></div>
+          <button type="button" class="L key" style="--z:26;--k:0" data-nudge="-10" aria-label="Steer 10 degrees to port"><i class="fill"></i><svg class="glyph" viewBox="0 0 24 24"><path d="M17 16L13 12 17 8M11 16L7 12 11 8"/></svg><span>10°</span><span class="ko"><svg class="glyph" viewBox="0 0 24 24"><path d="M17 16L13 12 17 8M11 16L7 12 11 8"/></svg><span>10°</span></span></button>
+          <button type="button" class="L key" style="--z:34;--k:1" data-nudge="-1" aria-label="Steer 1 degree to port"><i class="fill"></i><svg class="glyph" viewBox="0 0 24 24"><path d="M15 19L8 12 15 5"/></svg><span>1°</span><span class="ko"><svg class="glyph" viewBox="0 0 24 24"><path d="M15 19L8 12 15 5"/></svg><span>1°</span></span></button>
+          <div class="L hdg" style="--z:66">
+            <div class="live"><span>HDG</span><div><b id="hdg">046</b><sup>°</sup><sub>M</sub></div></div>
+            <div class="target"><span>PILOT</span><div><b id="pilot">046</b><sup>°</sup><sub id="pilot-ref">M</sub></div></div>
+          </div>
+          <button type="button" class="L key" style="--z:34;--k:2" data-nudge="1" aria-label="Steer 1 degree to starboard"><i class="fill"></i><svg class="glyph" viewBox="0 0 24 24"><path d="M9 5L16 12 9 19"/></svg><span>1°</span><span class="ko"><svg class="glyph" viewBox="0 0 24 24"><path d="M9 5L16 12 9 19"/></svg><span>1°</span></span></button>
+          <button type="button" class="L key" style="--z:26;--k:3" data-nudge="10" aria-label="Steer 10 degrees to starboard"><i class="fill"></i><svg class="glyph" viewBox="0 0 24 24"><path d="M13 8L17 12 13 16M7 8L11 12 7 16"/></svg><span>10°</span><span class="ko"><svg class="glyph" viewBox="0 0 24 24"><path d="M13 8L17 12 13 16M7 8L11 12 7 16"/></svg><span>10°</span></span></button>
+          <div class="L mode" style="--z:24">
+            <button type="button" class="seg power" data-mode="STANDBY" aria-label="Standby"><svg viewBox="0 0 24 24"><path d="M16.9 6.16C18.66 7.59 19.79 9.76 19.79 12.21 19.79 16.51 16.3 20 12 20 7.7 20 4.21 16.51 4.21 12.21 4.21 9.76 5.34 7.59 7.1 6.16M12 4V10.79"/></svg></button>
+            <button type="button" class="seg" data-mode="AUTO">AUTO</button>
+            <button type="button" class="seg" data-mode="WIND">WIND</button>
+          </div>
+          <div class="L pill" style="--z:42" aria-hidden="true"><div class="knockout"><span class="seg power"><svg viewBox="0 0 24 24"><path d="M16.9 6.16C18.66 7.59 19.79 9.76 19.79 12.21 19.79 16.51 16.3 20 12 20 7.7 20 4.21 16.51 4.21 12.21 4.21 9.76 5.34 7.59 7.1 6.16M12 4V10.79"/></svg></span><span class="seg">AUTO</span><span class="seg">WIND</span></div></div>
+          <div class="L dot" style="--z:8"></div>
+        </div>
+        <div class="glass"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<aside class="panel" id="panel" aria-label="Animation controls"></aside>
+<footer>
+  <span>&copy; 2026 Pelorus Labs LLC</span>
+  <a href="/">aelos.app</a>
+</footer>
+<script type="module" src="/js/showcase.js"></script>
+</body>
+</html>
