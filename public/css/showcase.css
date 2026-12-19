@@ -8,7 +8,7 @@ body.showcase { overflow-x: hidden; }
 
 .split {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); /* phone left, copy right */
   align-items: center;
   min-height: 0;
 }
@@ -19,9 +19,12 @@ body.showcase { overflow-x: hidden; }
   padding: clamp(1.5rem, 6vw, 4rem);
 }
 .copy h1 { font-size: clamp(2.5rem, 5.5vw, 4.5rem); }
+/* on the home page the copy column is the page's <main>; undo the centred-column rules site.css gives main */
+main.copy { max-width: none; width: auto; margin: 0; place-content: center start; }
 
 /* ---------- stage and camera ---------- */
 .stage {
+  order: -1; /* the phone leads: left on wide screens, top when stacked */
   position: relative;
   height: min(100dvh - 4rem, 60rem);
   min-height: 34rem;
@@ -183,10 +186,30 @@ body.showcase { overflow-x: hidden; }
 .knockout .seg svg { stroke-width: 1.65; }
 .dot { left: 186px; top: 832px; width: 18px; height: 6px; border-radius: 3px; background: #9aa4ad; }
 
+/* side by side: sit the copy 150px lower and up to 200px closer to the phone
+   (the leftward shift eases off as the window narrows so the text never runs under the phone) */
+@media (min-width: 56.01rem) {
+  .copy { translate: clamp(-200px, (100vw - 56rem) * -0.5, 0px) 150px; }
+}
+
 @media (max-width: 56rem) {
-  .split { grid-template-columns: 1fr; }
-  .copy { padding-bottom: 0; }
-  .stage { height: 46rem; min-height: 0; }
+  .split { grid-template-columns: minmax(0, 1fr); align-content: start; overflow-x: clip; }
+  /* stacked: a smaller phone sits top right and hangs down beside the icon and name.
+     The stage overlaps the copy by its negative margin; the phone is a fixed size here
+     (the scale below undoes the stage-height fit in showcase.js). */
+  .stage {
+    height: 33rem; min-height: 0; margin-bottom: -7rem;
+    grid-template: 100% / 100%; /* keep the oversized rig centred on the stage, not on its own height */
+    background: radial-gradient(60% 50% at calc(100% - 9.2rem) 50%, rgba(21, 112, 239, var(--glow, 0.13)), transparent 70%);
+  }
+  .rig { scale: 1.18; translate: calc(50vw - 9.2rem) 2.25rem; }
+  .copy { position: relative; z-index: 1; padding-top: 0; pointer-events: none; }
+}
+
+/* small phones: a smaller phone again, so its lower left corner clears the name */
+@media (max-width: 26.5rem) {
+  .stage { margin-bottom: -12rem; }
+  .rig { scale: 1; translate: calc(50vw - 8rem) 0; }
 }
 
 /* depth groups: each gets its own multiplier from the control panel */

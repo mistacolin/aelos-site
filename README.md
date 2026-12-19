@@ -2,12 +2,15 @@
 
 The public website for Aelos, the sailing instruments app from Pelorus Labs LLC. Plain HTML and CSS in `public/`, no build step. Same setup as `peloruslabs-site`.
 
-Right now it is a single "coming soon" placeholder (marked `noindex`) so the hosting can be proven end to end before the real site is built.
+Right now it is a "coming soon" page (marked `noindex`) with the layered 3D phone: a live, tappable mock of the Aelos gauges screen driven by a small sailing simulation.
 
-| URL | File |
-|---|---|
-| `/` | `public/index.html` |
-| anything else | `public/404.html` |
+| URL | File | What |
+|---|---|---|
+| `/` | `public/index.html` | Home page with the 3D phone |
+| `/showcase` | `public/showcase.html` | Tuning page: the same phone plus a control panel for every setting |
+| anything else | `public/404.html` | |
+
+The phone's markup is duplicated in `index.html` and `showcase.html`; change both together. Its styles are in `public/css/showcase.css`, the animation in `public/js/showcase.js`, and every default value in `public/js/settings.js`. Any setting can be overridden in the URL on either page (for example `/?yaw=-10`).
 
 ## Preview locally
 
