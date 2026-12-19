@@ -13,7 +13,8 @@ const pad3 = (n) => String(Math.round(wrap360(n)) % 360).padStart(3, '0');
 // ---------- static dial artwork ----------
 function el(parent, name, attrs, text) {
   const node = document.createElementNS(NS, name);
-  for (const k in attrs) node.setAttribute(k, attrs[k]);
+  // stroke and fill go on as styles so they can be theme variables (var() does not work in SVG attributes)
+  for (const k in attrs) { if (k === 'stroke' || k === 'fill') node.style[k] = attrs[k]; else node.setAttribute(k, attrs[k]); }
   if (text != null) node.textContent = text;
   parent.appendChild(node);
   return node;
@@ -26,8 +27,9 @@ function arc(r, a0, a1) {
 }
 
 // Geometry and colors follow the app's WindCompass: rim radius 150, ring band centred on 141.
-const RIM = 150, RING = 141, RING_W = 18, STBD = '#2fbf71', PORT = '#f0584b';
-el($('dial-track'), 'circle', { r: RING, fill: 'none', stroke: '#f4f7fa', 'stroke-width': RING_W, opacity: 0.06 });
+const RIM = 150, RING = 141, RING_W = 18, STBD = 'var(--a-stbd)', PORT = 'var(--a-port)';
+el($('dial-track'), 'circle', { r: RIM, fill: 'var(--a-dial-face)' }); // light theme lifts the dial face to white
+el($('dial-track'), 'circle', { r: RING, fill: 'none', stroke: 'var(--a-num)', 'stroke-width': RING_W, opacity: 0.06 });
 el($('dial-sectors'), 'path', { d: arc(RING, 30, 60), fill: 'none', stroke: STBD, 'stroke-width': RING_W, opacity: 0.5 });
 el($('dial-sectors'), 'path', { d: arc(RING, -60, -30), fill: 'none', stroke: PORT, 'stroke-width': RING_W, opacity: 0.5 });
 
@@ -37,7 +39,7 @@ for (let a = 0; a < 360; a += 10) {
   const groove = a >= 30 && a <= 60 ? STBD : a >= 300 && a <= 330 ? PORT : null;
   const [x0, y0] = polar(RIM, a);
   const [x1, y1] = polar(RIM - (major ? 18 : 9), a);
-  el(g, 'line', { x1: x0, y1: y0, x2: x1, y2: y1, stroke: groove ?? (major ? '#c5cdd3' : '#9aa6b2'), opacity: groove ? 1 : major ? 0.95 : 0.45, 'stroke-width': major ? 2.6 : 1.4, 'stroke-linecap': 'round' });
+  el(g, 'line', { x1: x0, y1: y0, x2: x1, y2: y1, stroke: groove ?? (major ? 'var(--a-text2)' : 'var(--a-num-dim)'), opacity: groove ? 1 : major ? 0.95 : 0.45, 'stroke-width': major ? 2.6 : 1.4, 'stroke-linecap': 'round' });
   if (major) {
     const [x, y] = polar(RIM - 30, a);
     el(g, 'text', { x, y, class: 'tick-num', 'text-anchor': 'middle', 'dominant-baseline': 'central', transform: `rotate(${a} ${x} ${y})` }, a > 180 ? 360 - a : a);
@@ -119,7 +121,7 @@ function drawRudder(r) {
   rudderFill.style.width = `${half}%`;
   rudderBar.style.setProperty('--tone', r >= 0 ? STBD : PORT);
   const mid = Math.min(1, Math.abs(r)); // the centre line fades to the tack colour across the first degree
-  rudderBar.style.setProperty('--mid', mid > 0.5 ? (r >= 0 ? STBD : PORT) : '#9aa4ad');
+  rudderBar.style.setProperty('--mid', mid > 0.5 ? (r >= 0 ? STBD : PORT) : 'var(--a-text3)');
   rudderBar.style.setProperty('--mid-o', (0.5 + 0.5 * mid).toFixed(2));
   for (const tick of rudderTicks) { const d = Number(tick.dataset.d); tick.classList.toggle('lit', d > 0 ? r >= d : r <= d); }
 }

@@ -12,6 +12,14 @@ Right now it is a "coming soon" page (marked `noindex`) with the layered 3D phon
 
 The phone's markup is duplicated in `index.html` and `showcase.html`; change both together. Its styles are in `public/css/showcase.css`, the animation in `public/js/showcase.js`, and every default value in `public/js/settings.js`. Any setting can be overridden in the URL on either page (for example `/?yaw=-10`).
 
+## Themes
+
+Every page has three themes: light, dark and night (the red night-vision theme). `public/js/theme.js` sets `data-theme` on `<html>`: it follows the visitor's system light/dark setting until they pick one with the switch by the phone, and remembers the pick. `?theme=light|dark|night` forces one for a single visit.
+
+- Page colours (`--ink`, `--chalk` and so on) are in `public/css/site.css`.
+- The phone screen's colours (`--a-*`) are in `public/css/showcase.css`. They are copied from the app's theme roles in `src/core/theme/tokens.ts` in the Aelos repo; if the app's palette changes, update them here.
+- The phone's hardware stays dark in every theme, and the `/showcase` control panel keeps its own dark look.
+
 ## Preview locally
 
 ```bash

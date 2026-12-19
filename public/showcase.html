@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#080b0f">
 <link rel="icon" href="/img/aelos-icon.webp" type="image/webp">
+<script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/showcase.css">
 </head>
@@ -19,6 +20,11 @@
   </section>
 
   <section class="stage" id="stage" aria-label="Animated preview of the Aelos gauges screen">
+    <div class="themes" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="light" aria-label="Light theme" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg></button>
+      <button type="button" data-theme-set="dark" aria-label="Dark theme" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+      <button type="button" data-theme-set="night" aria-label="Night theme (red)" title="Night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
+    </div>
     <div class="rig" id="rig">
       <div class="ground"></div>
       <div class="phone">
@@ -41,15 +47,15 @@
           <svg class="L dial" style="--z:36" viewBox="-180 -180 360 360" id="dial-ticks"></svg>
           <svg class="L dial" style="--z:44" viewBox="-180 -180 360 360" id="dial-boat">
             <defs><linearGradient id="hull" x1="0" y1="-85" x2="0" y2="-14" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#9aa6b2"/><stop offset="0.4" stop-color="#9aa6b2"/><stop offset="1" stop-color="#9aa6b2" stop-opacity="0"/></linearGradient></defs>
+              <stop offset="0" style="stop-color:var(--a-num-dim)"/><stop offset="0.4" style="stop-color:var(--a-num-dim)"/><stop offset="1" style="stop-color:var(--a-num-dim)" stop-opacity="0"/></linearGradient></defs>
             <path d="M-36,-14 Q-33,-52 0,-85 Q33,-52 36,-14" fill="none" stroke="url(#hull)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
           </svg>
           <svg class="L dial spin soft" style="--z:50" viewBox="-180 -180 360 360" id="mark-t">
-            <circle cx="0" cy="-141" r="10.5" fill="#f59324"/>
+            <circle cx="0" cy="-141" r="10.5" style="fill:var(--a-wind-t)"/>
             <text x="0.5" y="-136.3" text-anchor="middle" class="mark-letter t">T</text>
           </svg>
           <svg class="L dial spin hard" style="--z:58" viewBox="-180 -180 360 360" id="needle">
-            <path d="M0,-143 L16,-126 L0,-48 L-16,-126 Z" fill="#f4e000"/>
+            <path d="M0,-143 L16,-126 L0,-48 L-16,-126 Z" style="fill:var(--a-wind-a)"/>
             <text x="0.5" y="-111.6" text-anchor="middle" class="mark-letter a">A</text>
           </svg>
           <div class="L centre" style="--z:128"><div><b id="aws">17.5</b><u>kt</u></div><span>AWS</span></div>
@@ -62,8 +68,8 @@
           <!-- value tiles -->
           <div class="tile" style="--x:0">
             <div class="L card" style="--z:18"><svg id="trend" viewBox="0 0 115 114" preserveAspectRatio="none">
-              <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1570ef" stop-opacity=".42"/><stop offset="1" stop-color="#1570ef" stop-opacity=".04"/></linearGradient></defs>
-              <path id="trend-fill" fill="url(#sea)"/><path id="trend-line" fill="none" stroke="#2e90fa" stroke-width="1.4"/></svg></div>
+              <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--a-trend-fill)" stop-opacity=".42"/><stop offset="1" style="stop-color:var(--a-trend-fill)" stop-opacity=".04"/></linearGradient></defs>
+              <path id="trend-fill" fill="url(#sea)"/><path id="trend-line" fill="none" style="stroke:var(--a-trend)" stroke-width="1.4"/></svg></div>
             <div class="L cap" style="--z:36"><span>Depth</span><u>ft</u></div>
             <div class="L big" style="--z:62"><b id="depth-v">30</b></div>
             <div class="L foot" style="--z:36"><i id="depth-t">▼</i><span>↓<em id="depth-lo">30</em> ↑<em id="depth-hi">30</em></span></div>
