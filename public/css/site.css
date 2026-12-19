@@ -84,3 +84,4 @@ footer {
   justify-content: space-between;
 }
 footer a { color: var(--fog); }
+footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }

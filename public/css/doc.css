@@ -1,0 +1,75 @@
+/* aelos.app: long-form pages (privacy, support). Loaded after site.css, which supplies the palette and fonts. */
+
+.doc-page { display: block; --soft: color-mix(in srgb, var(--line) 60%, transparent); --text: color-mix(in srgb, var(--chalk) 80%, var(--ink)); --measure: 62ch; color: var(--text); line-height: 1.65; }
+.doc-page main { display: block; justify-items: normal; max-width: none; padding: 0; margin: 0; } /* justify-items from site.css would shrink block children in Chrome */
+.doc-page .wrap { width: min(100% - 2 * clamp(1.25rem, 4vw, 3.5rem), 72rem); margin-inline: auto; }
+.doc-page p { margin: 0 0 1em; text-wrap: pretty; }
+.doc-page h1, .doc-page h2, .doc-page h3 { color: var(--chalk); font-weight: 600; margin: 0; }
+.doc-page a { text-decoration-color: color-mix(in srgb, var(--wind) 70%, transparent); text-decoration-thickness: 1px; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--wind); color: var(--ink); padding: 0.5rem 0.8rem; z-index: 10; }
+
+/* Header */
+.top { border-bottom: 1px solid var(--soft); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--chalk); font-weight: 600; font-size: 1.125rem; letter-spacing: -0.01em; }
+.brand:hover { color: var(--chalk); }
+.brand img { width: 1.75rem; height: 1.75rem; border-radius: 22%; }
+[data-theme=light] .brand img { box-shadow: 0 0 0 1px var(--line); }
+.top nav { display: flex; gap: clamp(1rem, 3vw, 2rem); }
+.top nav a { font: 400 0.8125rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: var(--fog); padding: 0.5rem 0; border-bottom: 1px solid transparent; }
+.top nav a:hover, .top nav a[aria-current=page] { color: var(--chalk); border-bottom-color: var(--wind); }
+
+/* Page head */
+.pagehead { padding-block: clamp(3rem, 7vw, 5rem) clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--soft); }
+.pagehead h1 { font-size: clamp(2.5rem, 6.5vw, 4.5rem); margin-top: 1rem; max-width: 16ch; }
+.pagehead .lede { font-size: 1.1875rem; max-width: var(--measure); margin-top: 1.4rem; color: var(--text); }
+.meta { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; margin-top: 1.6rem; }
+.meta .label { color: var(--fog); }
+.meta .label b { color: var(--chalk); font-weight: 400; }
+
+/* Contents list and text */
+.doc { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); padding-block: clamp(2.5rem, 5vw, 4rem) clamp(4rem, 8vw, 6rem); }
+.doc aside { position: sticky; top: 2rem; align-self: start; }
+.doc aside .label { color: var(--fog); }
+.doc aside ol { list-style: none; margin: 1rem 0 0; padding: 0; counter-reset: toc; }
+.doc aside li { counter-increment: toc; }
+.doc aside a { display: flex; gap: 0.75rem; padding: 0.35rem 0; font-size: 0.9375rem; color: var(--fog); text-decoration: none; }
+.doc aside a::before { content: counter(toc, decimal-leading-zero); font: 400 0.75rem/1.9 var(--mono); }
+.doc aside a:hover { color: var(--chalk); }
+.prose { max-width: var(--measure); }
+.prose h2 { font-size: 1.625rem; letter-spacing: -0.02em; line-height: 1.2; margin: 3rem 0 1rem; scroll-margin-top: 1.5rem; }
+.prose h2:first-child { margin-top: 0; }
+.prose strong { color: var(--chalk); font-weight: 600; }
+.prose ul { padding-left: 1.1rem; margin: 0 0 1.2em; }
+.prose li { margin-bottom: 0.5em; }
+.prose li::marker { color: var(--wind); }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; margin: 1rem 0 1.5rem; }
+.prose th { text-align: left; font: 400 0.6875rem/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--fog); padding: 0 1rem 0.6rem 0; border-bottom: 1px solid var(--line); }
+.prose td { vertical-align: top; padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--soft); }
+.prose td:first-child { color: var(--chalk); white-space: nowrap; }
+
+/* Draft marker. Every one of these must be gone before the privacy URL is given to the stores. */
+.confirm { background: color-mix(in srgb, var(--wind) 22%, transparent); color: var(--chalk); outline: 1px dashed var(--wind); outline-offset: 1px; padding: 0 0.3em; border-radius: 2px; font-family: var(--mono); font-size: 0.875em; }
+
+/* FAQ */
+details { border-bottom: 1px solid var(--soft); }
+details:first-of-type { border-top: 1px solid var(--line); }
+summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.05rem 0; color: var(--chalk); font-weight: 600; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 400 1.25rem/1 var(--mono); color: var(--wind); transition: transform 0.2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details > *:not(summary) { margin-right: 2rem; }
+details > :last-child { margin-bottom: 1.2rem; }
+
+.contact-card { border: 1px solid var(--line); border-radius: 1rem; padding: 1.5rem; background: var(--surface); margin-bottom: 2.5rem; }
+.contact-card .label { color: var(--fog); }
+.contact-card a { font: 600 clamp(1.125rem, 3.4vw, 1.5rem)/1.2 var(--mono); display: inline-block; margin: 0.9rem 0 0.7rem; overflow-wrap: anywhere; }
+.contact-card p { margin: 0; color: var(--fog); font-size: 0.9375rem; }
+
+@media (max-width: 52rem) {
+  .doc { grid-template-columns: 1fr; }
+  .doc aside { position: static; }
+  .prose td:first-child { white-space: normal; }
+}

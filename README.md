@@ -7,6 +7,8 @@ Right now it is a "coming soon" page (marked `noindex`) with the layered 3D phon
 | URL | File | What |
 |---|---|---|
 | `/` | `public/index.html` | Home page with the 3D phone |
+| `/privacy` | `public/privacy.html` | Privacy policy. Privacy URL for App Store Connect and Play Console |
+| `/support` | `public/support.html` | Support page. Support URL for the store listings |
 | `/showcase` | `public/showcase.html` | Tuning page: the same phone plus a control panel for every setting |
 | anything else | `public/404.html` | |
 
@@ -23,7 +25,7 @@ The phone's hardware stays dark whatever the screen shows, and the `/showcase` c
 
 ## Cache busting
 
-GitHub Pages lets browsers keep each file for ten minutes, so after a deploy a visitor can get the new HTML with an old stylesheet or script. The pages link their CSS and JS with a `?v=N` suffix to prevent that. When you change any file in `public/css` or `public/js`, raise the number in `index.html`, `showcase.html` and `404.html`.
+GitHub Pages lets browsers keep each file for ten minutes, so after a deploy a visitor can get the new HTML with an old stylesheet or script. The pages link their CSS and JS with a `?v=N` suffix to prevent that. When you change any file in `public/css` or `public/js`, raise the number in every HTML file in `public/`.
 
 ## Preview locally
 
@@ -43,11 +45,13 @@ GitHub Pages, deployed by `.github/workflows/deploy.yml` on every push to `main`
   - Remove the two parked `A` records on `@`, then add four `A` records on `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
   - Change the `www` `CNAME` to `mistacolin.github.io`.
 - [ ] Wait for GitHub to issue the certificate, then turn on "Enforce HTTPS" in the repo's Pages settings. `.app` domains only load over HTTPS, so the site will not open in a browser until the certificate exists.
+- [ ] **Privacy policy placeholders.** Three values are highlighted on `/privacy` (search `class="confirm"`): effective date, Supabase region, backup retention. Fill them before the privacy URL goes into App Store Connect or Play Console.
 - [ ] Build the real site, then remove the `noindex` meta tag from `public/index.html`.
 
 ## Rules
 
 - No em dashes in copy (house rule from the Aelos store listing).
 - The app is Aelos. The company is Pelorus Labs LLC; never call the app "Pelorus".
-- Privacy and support pages live on peloruslabs.co. Link to them rather than copying them here.
+- Privacy and support pages live here, styled by `public/css/doc.css`; peloruslabs.co only redirects to them. The contact addresses stay `support@` and `privacy@peloruslabs.co`.
+- `public/privacy.html` mirrors `docs/store/privacy-policy.md` in the Aelos repo, and its "what we collect" content must match `docs/store/privacy-forms.md`. Change them together.
 - Fonts are Geist and Geist Mono (SIL Open Font License), the same faces the app uses.
