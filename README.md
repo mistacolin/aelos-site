@@ -14,11 +14,16 @@ The phone's markup is duplicated in `index.html` and `showcase.html`; change bot
 
 ## Themes
 
-Every page has three themes: light, dark and night (the red night-vision theme). `public/js/theme.js` sets `data-theme` on `<html>`: it follows the visitor's system light/dark setting until they pick one with the switch by the phone, and remembers the pick. `?theme=light|dark|night` forces one for a single visit.
+`public/js/theme.js` sets two attributes on `<html>`:
 
-- Page colours (`--ink`, `--chalk` and so on) are in `public/css/site.css`.
-- The phone screen's colours (`--a-*`) are in `public/css/showcase.css`. They are copied from the app's theme roles in `src/core/theme/tokens.ts` in the Aelos repo; if the app's palette changes, update them here.
-- The phone's hardware stays dark in every theme, and the `/showcase` control panel keeps its own dark look.
+- `data-theme`, the page: light or dark, always the visitor's system setting. Page colours (`--ink`, `--chalk` and so on) are in `public/css/site.css`.
+- `data-screen`, the phone screen: light, dark or night (the red night-vision theme). It matches the page until the visitor picks one with the "App theme" switch by the phone, and the pick is remembered. The screen's colours (`--a-*`) are in `public/css/showcase.css`. They are copied from the app's theme roles in `src/core/theme/tokens.ts` in the Aelos repo; if the app's palette changes, update them here.
+
+The phone's hardware stays dark whatever the screen shows, and the `/showcase` control panel keeps its own dark look. For screenshots, `?theme=light|dark` forces the page and `?screen=light|dark|night` the phone.
+
+## Cache busting
+
+GitHub Pages lets browsers keep each file for ten minutes, so after a deploy a visitor can get the new HTML with an old stylesheet or script. The pages link their CSS and JS with a `?v=N` suffix to prevent that. When you change any file in `public/css` or `public/js`, raise the number in `index.html`, `showcase.html` and `404.html`.
 
 ## Preview locally
 

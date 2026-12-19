@@ -15,11 +15,9 @@
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
-/* Themes: js/theme.js sets data-theme on <html> from the visitor's system setting or their pick. */
+/* Page theme: js/theme.js sets data-theme on <html> from the visitor's system light/dark setting. */
 [data-theme=light] { color-scheme: light; --ink: #eef1f3; --line: #d3d9de; --fog: #545e68; --chalk: #1a2026; --wind: #005fd1; }
-[data-theme=night] { color-scheme: dark; --ink: #070302; --line: rgba(255, 90, 64, 0.2); --fog: #a8442f; --chalk: #ff6f54; --wind: #ff5a40; }
 [data-theme=light] .icon { box-shadow: 0 0 0 1px var(--line), 0 6px 16px rgba(16, 24, 40, 0.08); }
-[data-theme=night] .icon { filter: grayscale(1) brightness(0.45) sepia(1) saturate(7) hue-rotate(-42deg); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }

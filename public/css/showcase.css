@@ -6,10 +6,12 @@
 
 body.showcase { overflow-x: hidden; }
 
-/* ---------- themes ----------
+/* ---------- phone screen themes ----------
    The phone screen is drawn from these --a-* variables, which mirror the app's own
-   light / dark / night roles (src/core/theme/tokens.ts in the Aelos repo). The page
-   colours (--ink, --chalk ...) switch in site.css. The phone's hardware stays dark. */
+   light / dark / night roles (src/core/theme/tokens.ts in the Aelos repo). js/theme.js
+   sets data-screen on <html>: it matches the page until the visitor picks one with the
+   switch by the phone. The page itself only follows the system setting (site.css), and
+   the phone's hardware stays dark. */
 :root {
   --a-screen: #0a0e13; --a-card: #12171e; --a-card-edge: #1a2026; --a-chip-bg: #10151b; --a-round-edge: #232b33;
   --a-hair: rgba(255,255,255,0.07); --a-border: #2a323a;
@@ -18,43 +20,46 @@ body.showcase { overflow-x: hidden; }
   --a-wind-a: #f4e000; --a-wind-a-label: #1c1a00; --a-wind-t: #f59324; --a-wind-t-label: #2a1500;
   --a-dial-face: transparent; --a-trend: #2e90fa; --a-trend-fill: #1570ef;
   --a-sh: 1;                 /* strength of the drop shadows under floating layers */
-  --glow-rgb: 21, 112, 239; --glow-k: 1;
+  /* backdrop glow: its colour comes from the screen, its strength from the screen and the page */
+  --glow-rgb: 21, 112, 239; --glow-screen: 1; --glow-page: 1;
 }
-[data-theme=light] {
+[data-theme=light] { --glow-page: 0.3; }
+[data-screen=light] {
   --a-screen: #e9edf2; --a-card: #ffffff; --a-card-edge: rgba(16,24,40,0.06); --a-chip-bg: #ffffff; --a-round-edge: rgba(16,24,40,0.08);
   --a-hair: rgba(16,24,40,0.08); --a-border: #c5cdd3;
   --a-num: #161b22; --a-num-dim: #69727d; --a-text: #1a2026; --a-text2: #3e474f; --a-text3: #545e68;
   --a-live: #079455; --a-stbd: #17924f; --a-port: #d92d20;
   --a-dial-face: #ffffff;
   --a-sh: 0.22;
-  --glow-k: 0.3;
 }
-[data-theme=night] {
+[data-screen=night] {
   --a-screen: #070302; --a-card: #160a07; --a-card-edge: rgba(255,90,64,0.14); --a-chip-bg: #160a07; --a-round-edge: rgba(255,90,64,0.22);
   --a-hair: rgba(255,90,64,0.14); --a-border: rgba(255,90,64,0.22);
   --a-num: #ff7257; --a-num-dim: #b8533f; --a-text: #ff6f54; --a-text2: #d65a43; --a-text3: #a8442f;
   --a-live: #ff7a5c; --a-stbd: #ff7256; --a-port: #c23a2b;
   --a-wind-a: #ff7a60; --a-wind-a-label: #2a0600; --a-wind-t: #cf4634; --a-wind-t-label: #2a0600;
   --a-trend: #ff5a40; --a-trend-fill: #ff4326;
-  --glow-rgb: 255, 67, 38; --glow-k: 0.35;
+  --glow-rgb: 255, 67, 38; --glow-screen: 0.35;
 }
 
-/* light / dark / night switch, pinned under the phone (top left of the stage when stacked) */
+/* The screen-theme switch. It is drawn in the phone's own colours, as the app draws its
+   segmented controls, so it reads as a control for the phone and changes with it. */
 .themes {
-  position: absolute; z-index: 3; left: 50%; bottom: 0.5rem; translate: -50% 0;
-  display: flex; gap: 2px; padding: 3px;
-  border: 1px solid var(--line); border-radius: 999px;
-  background: color-mix(in srgb, var(--ink) 82%, transparent);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  position: absolute; z-index: 3; left: 50%; bottom: 0.25rem; translate: -50% 0;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.themes-label { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fog); white-space: nowrap; }
+.themes-seg {
+  display: flex; padding: 4px; border-radius: 14px;
+  background: var(--a-card); border: 1px solid var(--a-hair);
+  box-shadow: 0 10px 18px rgba(0,0,0,calc(0.35 * var(--a-sh)));
 }
 .themes button {
-  width: 2.5rem; height: 2.25rem; display: grid; place-items: center;
-  border: 0; border-radius: 999px; padding: 0; background: none; color: var(--fog); cursor: pointer;
+  font: 700 0.75rem var(--sans); letter-spacing: 1px; text-transform: uppercase;
+  min-width: 4.25rem; padding: 0.55rem 0.7rem; border: 0; border-radius: 10px;
+  background: none; color: var(--a-text2); cursor: pointer;
 }
-.themes button:hover { color: var(--chalk); }
-.themes button[data-theme-set=night] { color: #ff5a40; }
-.themes button[aria-pressed=true] { background: var(--chalk); color: var(--ink); }
-.themes svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.themes button[aria-pressed=true] { background: var(--a-num); color: var(--a-card); }
 .themes button:focus-visible { outline: 2px solid var(--wind); outline-offset: 2px; }
 
 .split {
@@ -83,7 +88,7 @@ main.copy { max-width: none; width: auto; margin: 0; place-content: center start
   perspective-origin: 50% 45%;
   display: grid;
   place-items: center;
-  background: radial-gradient(60% 50% at 50% 50%, rgba(var(--glow-rgb), calc(var(--glow, 0.13) * var(--glow-k))), transparent 70%);
+  background: radial-gradient(60% 50% at 50% 50%, rgba(var(--glow-rgb), calc(var(--glow, 0.13) * var(--glow-screen) * var(--glow-page))), transparent 70%);
   touch-action: pan-y;
 }
 .rig, .phone, .screen, .tile { transform-style: preserve-3d; }
@@ -251,11 +256,13 @@ main.copy { max-width: none; width: auto; margin: 0; place-content: center start
   .stage {
     height: 33rem; min-height: 0; margin-bottom: -7rem;
     grid-template: 100% / 100%; /* keep the oversized rig centred on the stage, not on its own height */
-    background: radial-gradient(60% 50% at calc(100% - 9.2rem) 50%, rgba(var(--glow-rgb), calc(var(--glow, 0.13) * var(--glow-k))), transparent 70%);
+    background: radial-gradient(60% 50% at calc(100% - 9.2rem) 50%, rgba(var(--glow-rgb), calc(var(--glow, 0.13) * var(--glow-screen) * var(--glow-page))), transparent 70%);
   }
   .rig { scale: 1.18; translate: calc(50vw - 9.2rem) 2.25rem; }
   .copy { position: relative; z-index: 1; padding-top: 0; pointer-events: none; }
-  .themes { left: clamp(1.5rem, 6vw, 4rem); top: 1.5rem; bottom: auto; translate: none; }
+  /* stacked: the switch stands in the gap to the left of the phone, segments one above the other */
+  .themes { left: clamp(1.5rem, 6vw, 4rem); top: 1.5rem; bottom: auto; translate: none; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .themes-seg { flex-direction: column; }
 }
 
 /* small phones: a smaller phone again, so its lower left corner clears the name */

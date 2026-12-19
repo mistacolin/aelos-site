@@ -1,43 +1,50 @@
-// Light / dark / night. Loaded in <head> (not deferred) so the theme is set before first paint.
-// Default: follow the system light/dark setting. A pick from the switch is remembered;
-// picking the theme the system would give anyway goes back to following the system.
-// ?theme=light|dark|night forces one for a single visit (handy for screenshots).
+// Two themes, set on <html> before first paint (this script is loaded in <head>, not deferred):
+//   data-theme   the page: light or dark, always the visitor's system setting.
+//   data-screen  the phone screen: light, dark or night. It matches the page until the
+//                visitor picks one with the switch by the phone; the pick is remembered,
+//                and picking what the page would give anyway goes back to following it.
+// For screenshots, ?theme=light|dark forces the page and ?screen=light|dark|night the phone.
 (function () {
-  var KEY = 'aelos-theme';
-  var PAGE = { light: '#eef1f3', dark: '#080b0f', night: '#070302' }; // browser chrome colour per theme
+  var KEY = 'aelos-screen-theme';
+  var PAGE = { light: '#eef1f3', dark: '#080b0f' }; // browser chrome colour per page theme
+  var SCREEN = { light: 1, dark: 1, night: 1 };
   var root = document.documentElement;
   var system = matchMedia('(prefers-color-scheme: light)');
-  var forced = new URLSearchParams(location.search).get('theme');
-  if (!PAGE[forced]) forced = null;
+  var query = new URLSearchParams(location.search);
+  var forcedPage = PAGE[query.get('theme')] ? query.get('theme') : null;
+  var forcedScreen = SCREEN[query.get('screen')] ? query.get('screen') : null;
 
   function stored() {
-    try { var t = localStorage.getItem(KEY); return PAGE[t] ? t : null; } catch (e) { return null; }
+    try { var t = localStorage.getItem(KEY); return SCREEN[t] ? t : null; } catch (e) { return null; }
   }
-  function systemTheme() { return system.matches ? 'light' : 'dark'; }
-  function apply(theme) {
-    root.dataset.theme = theme;
+  function pageTheme() { return forcedPage || (system.matches ? 'light' : 'dark'); }
+  function apply() {
+    var page = pageTheme();
+    var screen = forcedScreen || stored() || page;
+    root.dataset.theme = page;
+    root.dataset.screen = screen;
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = PAGE[theme];
-    var buttons = document.querySelectorAll('[data-theme-set]');
+    if (meta) meta.content = PAGE[page];
+    var buttons = document.querySelectorAll('[data-screen-set]');
     for (var i = 0; i < buttons.length; i++) {
-      buttons[i].setAttribute('aria-pressed', String(buttons[i].dataset.themeSet === theme));
+      buttons[i].setAttribute('aria-pressed', String(buttons[i].dataset.screenSet === screen));
     }
   }
 
-  apply(forced || stored() || systemTheme());
-  system.addEventListener('change', function () { if (!forced && !stored()) apply(systemTheme()); });
+  apply();
+  system.addEventListener('change', apply);
 
   document.addEventListener('DOMContentLoaded', function () {
-    apply(root.dataset.theme); // mark the active button now that the switch exists
+    apply(); // mark the active button now that the switch exists
     document.addEventListener('click', function (e) {
-      var button = e.target.closest && e.target.closest('[data-theme-set]');
+      var button = e.target.closest && e.target.closest('[data-screen-set]');
       if (!button) return;
-      var theme = button.dataset.themeSet;
-      forced = null;
+      var pick = button.dataset.screenSet;
+      forcedScreen = null;
       try {
-        if (theme === systemTheme()) localStorage.removeItem(KEY); else localStorage.setItem(KEY, theme);
-      } catch (err) { /* private mode: the pick still applies for this visit */ }
-      apply(theme);
+        if (pick === pageTheme()) localStorage.removeItem(KEY); else localStorage.setItem(KEY, pick);
+      } catch (err) { forcedScreen = pick; /* private mode: the pick still applies for this visit */ }
+      apply();
     });
   });
 })();
