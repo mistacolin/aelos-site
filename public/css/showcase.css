@@ -48,7 +48,7 @@ body.showcase { overflow-x: hidden; }
    the stage by showcase.js, so the strip stays beside the corner as the phone resizes. */
 .themes {
   position: absolute; z-index: 3;
-  right: calc(50% + 150px * var(--ps, 0.77) + 0.75rem);
+  right: calc(50% + 150px * var(--ps, 0.77) + 2.25rem);
   top: calc(50% - 385px * var(--ps, 0.77));
 }
 .themes-seg {
@@ -282,14 +282,14 @@ main.copy { max-width: none; width: auto; margin: 0; place-content: center start
   .rig { scale: 1.18; translate: calc(50vw - 9.2rem) 2.25rem; }
   .copy { position: relative; z-index: 1; padding-top: 0; pointer-events: none; }
   /* stacked: the phone is a fixed size measured from the right edge, and so is the switch beside it */
-  .themes { right: calc(9.2rem + 104px); top: 3.75rem; }
+  .themes { right: calc(9.2rem + 128px); top: 3.75rem; }
 }
 
 /* small phones: a smaller phone again, so its lower left corner clears the name */
 @media (max-width: 26.5rem) {
   .stage { margin-bottom: -12rem; }
   .rig { scale: 1; translate: calc(50vw - 8rem) 0; }
-  .themes { right: calc(8rem + 78px); }
+  .themes { right: calc(8rem + 102px); }
 }
 
 /* depth groups: each gets its own multiplier from the control panel */
