@@ -11,12 +11,14 @@
   --fog: #9aa4ad;
   --chalk: #f2f5f6;
   --wind: #f2df00;
+  --surface: #12171e;                       /* raised controls on the page */
+  --surface-shadow: rgba(0, 0, 0, 0.35);
   --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 /* Page theme: js/theme.js sets data-theme on <html> from the visitor's system light/dark setting. */
-[data-theme=light] { color-scheme: light; --ink: #eef1f3; --line: #d3d9de; --fog: #545e68; --chalk: #1a2026; --wind: #005fd1; }
+[data-theme=light] { color-scheme: light; --ink: #eef1f3; --line: #d3d9de; --fog: #545e68; --chalk: #1a2026; --wind: #005fd1; --surface: #ffffff; --surface-shadow: rgba(16, 24, 40, 0.1); }
 [data-theme=light] .icon { box-shadow: 0 0 0 1px var(--line), 0 6px 16px rgba(16, 24, 40, 0.08); }
 
 *, *::before, *::after { box-sizing: border-box; }

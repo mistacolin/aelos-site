@@ -17,7 +17,7 @@ The phone's markup is duplicated in `index.html` and `showcase.html`; change bot
 `public/js/theme.js` sets two attributes on `<html>`:
 
 - `data-theme`, the page: light or dark, always the visitor's system setting. Page colours (`--ink`, `--chalk` and so on) are in `public/css/site.css`.
-- `data-screen`, the phone screen: light, dark or night (the red night-vision theme). It matches the page until the visitor picks one with the "App theme" switch by the phone, and the pick is remembered. The screen's colours (`--a-*`) are in `public/css/showcase.css`. They are copied from the app's theme roles in `src/core/theme/tokens.ts` in the Aelos repo; if the app's palette changes, update them here.
+- `data-screen`, the phone screen: light, dark or night (the red night-vision theme). It matches the page until the visitor picks one with the icon switch at the phone's top left corner, and the pick is remembered. The screen's colours (`--a-*`) are in `public/css/showcase.css`. They are copied from the app's theme roles in `src/core/theme/tokens.ts` in the Aelos repo; if the app's palette changes, update them here.
 
 The phone's hardware stays dark whatever the screen shows, and the `/showcase` control panel keeps its own dark look. For screenshots, `?theme=light|dark` forces the page and `?screen=light|dark|night` the phone.
 

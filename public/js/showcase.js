@@ -132,7 +132,9 @@ const look = { x: 0, y: 0, tx: 0, ty: 0 };
 
 function fit() {
   const { width, height } = stage.getBoundingClientRect();
-  rig.style.setProperty('--s', (Math.min(width / 560, height / 1090, 1.15) * S.zoom).toFixed(4));
+  const scale = (Math.min(width / 560, height / 1090, 1.15) * S.zoom).toFixed(4);
+  rig.style.setProperty('--s', scale);
+  stage.style.setProperty('--ps', scale); // lets the theme switch sit at the phone's corner
 }
 new ResizeObserver(fit).observe(stage);
 

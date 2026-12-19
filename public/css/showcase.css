@@ -42,24 +42,40 @@ body.showcase { overflow-x: hidden; }
   --glow-rgb: 255, 67, 38; --glow-screen: 0.35;
 }
 
-/* The screen-theme switch. It is drawn in the phone's own colours, as the app draws its
-   segmented controls, so it reads as a control for the phone and changes with it. */
+/* The screen-theme switch: a vertical strip of icons just off the phone's top left corner. It is
+   shaped like the app's segmented controls but takes the page's colours, so it does not
+   change when the phone's theme does. --ps is the phone's fitted scale, set on
+   the stage by showcase.js, so the strip stays beside the corner as the phone resizes. */
 .themes {
-  position: absolute; z-index: 3; left: 50%; bottom: 0.25rem; translate: -50% 0;
-  display: flex; align-items: center; gap: 0.75rem;
+  position: absolute; z-index: 3;
+  right: calc(50% + 150px * var(--ps, 0.77) + 0.75rem);
+  top: calc(50% - 385px * var(--ps, 0.77));
 }
-.themes-label { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fog); white-space: nowrap; }
 .themes-seg {
-  display: flex; padding: 4px; border-radius: 14px;
-  background: var(--a-card); border: 1px solid var(--a-hair);
-  box-shadow: 0 10px 18px rgba(0,0,0,calc(0.35 * var(--a-sh)));
+  position: relative; display: flex; flex-direction: column; padding: 4px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--line);
+  box-shadow: 0 10px 18px var(--surface-shadow);
 }
 .themes button {
-  font: 700 0.75rem var(--sans); letter-spacing: 1px; text-transform: uppercase;
-  min-width: 4.25rem; padding: 0.55rem 0.7rem; border: 0; border-radius: 10px;
-  background: none; color: var(--a-text2); cursor: pointer;
+  width: 2.25rem; height: 2.25rem; display: grid; place-items: center;
+  padding: 0; border: 0; border-radius: 10px; background: none; color: var(--fog); cursor: pointer;
+  position: relative; transition: color 0.25s ease;
 }
-.themes button[aria-pressed=true] { background: var(--a-num); color: var(--a-card); }
+.themes button:hover { color: var(--chalk); }
+.themes button[data-screen-set=night] { color: #ff5a40; }
+.themes button[aria-pressed=true] { color: var(--surface); }
+/* the highlight is one block that slides to the picked icon */
+.themes-seg::before {
+  content: ""; position: absolute; left: 4px; top: 4px; width: 2.25rem; height: 2.25rem;
+  border-radius: 10px; background: var(--chalk);
+  translate: 0 calc(2.25rem * var(--pick, 1));
+  transition: translate 0.3s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+[data-screen=light] .themes-seg { --pick: 0; }
+[data-screen=dark] .themes-seg { --pick: 1; }
+[data-screen=night] .themes-seg { --pick: 2; }
+@media (prefers-reduced-motion: reduce) { .themes-seg::before, .themes button { transition: none; } }
+.themes svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .themes button:focus-visible { outline: 2px solid var(--wind); outline-offset: 2px; }
 
 .split {
@@ -87,6 +103,7 @@ main.copy { max-width: none; width: auto; margin: 0; place-content: center start
   perspective: var(--persp, 1500px);
   perspective-origin: 50% 45%;
   display: grid;
+  grid-template: 100% / 100%; /* centre the oversized rig on the stage, not on its own 844px height */
   place-items: center;
   background: radial-gradient(60% 50% at 50% 50%, rgba(var(--glow-rgb), calc(var(--glow, 0.13) * var(--glow-screen) * var(--glow-page))), transparent 70%);
   touch-action: pan-y;
@@ -255,20 +272,19 @@ main.copy { max-width: none; width: auto; margin: 0; place-content: center start
      (the scale below undoes the stage-height fit in showcase.js). */
   .stage {
     height: 33rem; min-height: 0; margin-bottom: -7rem;
-    grid-template: 100% / 100%; /* keep the oversized rig centred on the stage, not on its own height */
     background: radial-gradient(60% 50% at calc(100% - 9.2rem) 50%, rgba(var(--glow-rgb), calc(var(--glow, 0.13) * var(--glow-screen) * var(--glow-page))), transparent 70%);
   }
   .rig { scale: 1.18; translate: calc(50vw - 9.2rem) 2.25rem; }
   .copy { position: relative; z-index: 1; padding-top: 0; pointer-events: none; }
-  /* stacked: the switch stands in the gap to the left of the phone, segments one above the other */
-  .themes { left: clamp(1.5rem, 6vw, 4rem); top: 1.5rem; bottom: auto; translate: none; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-  .themes-seg { flex-direction: column; }
+  /* stacked: the phone is a fixed size measured from the right edge, and so is the switch beside it */
+  .themes { right: calc(9.2rem + 104px); top: 3.75rem; }
 }
 
 /* small phones: a smaller phone again, so its lower left corner clears the name */
 @media (max-width: 26.5rem) {
   .stage { margin-bottom: -12rem; }
   .rig { scale: 1; translate: calc(50vw - 8rem) 0; }
+  .themes { right: calc(8rem + 78px); }
 }
 
 /* depth groups: each gets its own multiplier from the control panel */
