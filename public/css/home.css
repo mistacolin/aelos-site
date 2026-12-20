@@ -6,6 +6,7 @@ body.home { grid-template-columns: minmax(0, 1fr); }
 main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0; place-content: normal; justify-items: normal; gap: 0; }
 .home .copy { place-content: center start; }
 
+.home .stage { background: none; } /* no glow behind the hero phone (the showcase page keeps its own) */
 .home .copy .lede { margin-top: -0.6rem; } /* sit the one-liner closer under the name */
 .hero-meta { margin: 0.5rem 0 0; display: grid; gap: 0.35rem; font-family: var(--sans); font-size: 0.75rem; color: var(--fog); }
 .hero-meta b { font-weight: 400; color: var(--chalk); }
@@ -297,7 +298,6 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
 @media (min-width: 56.01rem) {
   .home .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .home .rig { justify-self: end; translate: calc(195px - 390px * var(--ps, 0.77)) 0; }
-  .home .stage { background: radial-gradient(70% 50% at calc(100% - 390px * var(--ps, 0.77)) 50%, rgba(var(--glow-rgb), calc(var(--glow, 0.13) * var(--glow-screen) * var(--glow-page))), transparent 70%); }
   .home .copy { padding-left: 0; translate: -8px 60px; }
   .home .themes { right: calc(540px * var(--ps, 0.77) + 5.25rem); }
 }
