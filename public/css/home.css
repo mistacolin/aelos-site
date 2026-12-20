@@ -12,7 +12,7 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
 .hero-meta b { font-weight: 400; color: var(--chalk); }
 
 /* ---------- section frame ---------- */
-.band { padding: clamp(4rem, 10vw, 8rem) clamp(1.5rem, 6vw, 4rem); }
+.band { padding: clamp(4rem, 7vw, 5.5rem) clamp(1.5rem, 6vw, 4rem); }
 .band-in {
   max-width: 70rem; margin: 0 auto;
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -238,7 +238,6 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
 .feed-src, .feed-wire { display: grid; grid-template-rows: repeat(3, calc(115 * var(--u))); gap: calc(7.5 * var(--u)); padding: calc(15 * var(--u)) 0; margin: 0; list-style: none; }
 .feed-src li { box-sizing: border-box; display: grid; align-content: center; gap: 0.15rem; padding: 0 clamp(0.6rem, 2.6cqw, 1rem); border-radius: 14px; background: var(--surface); border: 1px solid var(--line); opacity: 0.4; transition: opacity 0.5s ease, border-color 0.5s ease; }
 .feed-src b { font-weight: 600; font-size: clamp(0.75rem, 2.9cqw, 0.9375rem); color: var(--chalk); white-space: nowrap; }
-.feed-src small { font-size: clamp(0.625rem, 2.2cqw, 0.75rem); color: var(--fog); line-height: 1.3; }
 .feed-wire i { align-self: center; height: 2px; background: var(--line); position: relative; }
 .feed-wire i::after { content: ""; position: absolute; inset: 0; background: var(--wind); transform-origin: left; scale: 0 1; transition: scale 0.6s ease; }
 .feed .app { box-shadow: 0 24px 48px var(--surface-shadow); border-radius: calc(26 * var(--u) * 1.6); }
@@ -246,7 +245,6 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
 .feed.s1 .feed-src li:nth-child(1), .feed.s2 .feed-src li:nth-child(2), .feed.s3 .feed-src li:nth-child(3) { opacity: 1; border-color: var(--wind); }
 .feed.s1 .feed-wire i:nth-child(1)::after, .feed.s2 .feed-wire i:nth-child(2)::after, .feed.s3 .feed-wire i:nth-child(3)::after { scale: 1 1; }
 .feed.s1 .ap-grid > [data-row="1"], .feed.s2 .ap-grid > [data-row="2"], .feed.s3 .ap-grid > [data-row="3"] { opacity: 1; scale: 1; transition-delay: calc(0.5s + var(--i) * 130ms); }
-@container (max-width: 24rem) { .feed-src small { display: none; } }
 .feed + .build-ctl { max-width: 34rem; }
 
 /* remote viewing: the boat's server, an encrypted link, and a phone at home */
@@ -324,7 +322,8 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
 @media (max-width: 56rem) {
   .band-in { grid-template-columns: minmax(0, 1fr); }
   .band.flip .band-text { order: 0; }
-  #glance .fig, #pages .fig, #sync .fig, #boat .fig, #autopilot .fig, #away .fig { order: -1; } /* figure above the text when stacked */
+  #glance .fig, #pages .fig, #sync .fig, #boat .fig, #autopilot .fig, #away .fig { order: -1; }
+  .band:not(#glance) .band-in { row-gap: 1rem; } /* stacked: the round control already separates figure and headline */ /* figure above the text when stacked */
   .hero-meta { pointer-events: none; }
 }
 @media (max-width: 30rem) {
