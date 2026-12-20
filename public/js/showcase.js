@@ -3,48 +3,13 @@
 
 import { S, buildPanel } from './settings.js';
 
+import { buildDial, rad, wrap360, pad3, STBD, PORT, feed, emit } from './gaugekit.js';
+
 const $ = (id) => document.getElementById(id);
-const NS = 'http://www.w3.org/2000/svg';
-const rad = (d) => (d * Math.PI) / 180;
 const deg = (r) => (r * 180) / Math.PI;
-const wrap360 = (d) => ((d % 360) + 360) % 360;
-const pad3 = (n) => String(Math.round(wrap360(n)) % 360).padStart(3, '0');
 
 // ---------- static dial artwork ----------
-function el(parent, name, attrs, text) {
-  const node = document.createElementNS(NS, name);
-  // stroke and fill go on as styles so they can be theme variables (var() does not work in SVG attributes)
-  for (const k in attrs) { if (k === 'stroke' || k === 'fill') node.style[k] = attrs[k]; else node.setAttribute(k, attrs[k]); }
-  if (text != null) node.textContent = text;
-  parent.appendChild(node);
-  return node;
-}
-const polar = (r, a) => [r * Math.sin(rad(a)), -r * Math.cos(rad(a))];
-function arc(r, a0, a1) {
-  const [x0, y0] = polar(r, a0);
-  const [x1, y1] = polar(r, a1);
-  return `M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}`;
-}
-
-// Geometry and colors follow the app's WindCompass: rim radius 150, ring band centred on 141.
-const RIM = 150, RING = 141, RING_W = 18, STBD = 'var(--a-stbd)', PORT = 'var(--a-port)';
-el($('dial-track'), 'circle', { r: RIM, fill: 'var(--a-dial-face)' }); // light theme lifts the dial face to white
-el($('dial-track'), 'circle', { r: RING, fill: 'none', stroke: 'var(--a-num)', 'stroke-width': RING_W, opacity: 0.06 });
-el($('dial-sectors'), 'path', { d: arc(RING, 30, 60), fill: 'none', stroke: STBD, 'stroke-width': RING_W, opacity: 0.5 });
-el($('dial-sectors'), 'path', { d: arc(RING, -60, -30), fill: 'none', stroke: PORT, 'stroke-width': RING_W, opacity: 0.5 });
-
-for (let a = 0; a < 360; a += 10) {
-  const g = $('dial-ticks');
-  const major = a % 30 === 0;
-  const groove = a >= 30 && a <= 60 ? STBD : a >= 300 && a <= 330 ? PORT : null;
-  const [x0, y0] = polar(RIM, a);
-  const [x1, y1] = polar(RIM - (major ? 18 : 9), a);
-  el(g, 'line', { x1: x0, y1: y0, x2: x1, y2: y1, stroke: groove ?? (major ? 'var(--a-text2)' : 'var(--a-num-dim)'), opacity: groove ? 1 : major ? 0.95 : 0.45, 'stroke-width': major ? 2.6 : 1.4, 'stroke-linecap': 'round' });
-  if (major) {
-    const [x, y] = polar(RIM - 30, a);
-    el(g, 'text', { x, y, class: 'tick-num', 'text-anchor': 'middle', 'dominant-baseline': 'central', transform: `rotate(${a} ${x} ${y})` }, a > 180 ? 360 - a : a);
-  }
-}
+buildDial({ track: $('dial-track'), sectors: $('dial-sectors'), ticks: $('dial-ticks') });
 
 // ---------- simulation ----------
 // Sums of slow sines stand in for wind shifts, gusts, helm wander and the seabed.
@@ -132,7 +97,10 @@ const look = { x: 0, y: 0, tx: 0, ty: 0 };
 
 function fit() {
   const { width, height } = stage.getBoundingClientRect();
-  const scale = (Math.min(width / 560, height / 1090, 1.15) * S.zoom).toFixed(4);
+  // on the home page's desktop layout the stage is the left half of the window and the phone
+  // hangs off its right edge, so it needs a little more room per unit of scale
+  const room = document.body.classList.contains('home') && wide.matches ? 610 : 560;
+  const scale = (Math.min(width / room, height / 1090, 1.15) * S.zoom).toFixed(4);
   rig.style.setProperty('--s', scale);
   stage.style.setProperty('--ps', scale); // lets the theme switch sit at the phone's corner
 }
@@ -162,11 +130,17 @@ function buildEdge(thickness) {
   }
 }
 
+// On the home page's desktop layout the phone sits left of the text, so its yaw and roll are
+// mirrored to turn it towards the text. The stacked (mobile) layout keeps the original angle.
+const wide = matchMedia('(min-width: 56.01rem)');
+const facing = () => (document.body.classList.contains('home') && wide.matches ? -1 : 1);
+wide.addEventListener('change', () => applySettings());
+
 // Settings that are plain CSS values are pushed onto the scene whenever the panel changes.
 function applySettings() {
   const css = { '--depth': S.depth, '--g-dial': S.gDial, '--g-markers': S.gMarkers, '--g-readouts': S.gReadouts,
     '--g-tiles': S.gTiles, '--g-pilot': S.gPilot, '--g-chrome': S.gChrome,
-    '--rz': `${S.roll}deg`, '--shadow': S.shadow, '--sheen': S.sheen };
+    '--rz': `${S.roll * facing()}deg`, '--shadow': S.shadow, '--sheen': S.sheen };
   for (const k in css) rig.style.setProperty(k, css[k]);
   buildEdge(S.thick);
   stage.style.setProperty('--persp', `${S.persp}px`);
@@ -194,6 +168,7 @@ function nudge(delta) {
   else pilot.awaLock -= delta; // steering to starboard closes the wind angle on this tack
   showTarget();
   stepGlyph(screen.querySelector(`[data-nudge="${delta}"]`));
+  emit('nudge', { delta });
 }
 
 // Tap feedback, timed as in the app's ChevronBtn: the chip holds 100ms past release so a
@@ -254,6 +229,11 @@ screen.addEventListener('click', (e) => {
   script.holdUntil = performance.now() + S.hold * 1000;
   if (mode) setMode(mode.dataset.mode); else nudge(Number(key.dataset.nudge));
 });
+// Another autopilot panel on the page (the home page's section figure) drives the same pilot.
+feed.addEventListener('cmd', (e) => {
+  script.holdUntil = performance.now() + S.hold * 1000;
+  if (e.detail.mode) setMode(e.detail.mode); else nudge(e.detail.nudge);
+});
 
 // ---------- loop ----------
 // ?t=<seconds> freezes the scene that many seconds into the demo, for repeatable still captures.
@@ -275,10 +255,11 @@ function frame(now) {
   $('needle').style.setProperty('--rot', `${s.awa.toFixed(2)}deg`);
   $('mark-t').style.setProperty('--rot', `${s.twa.toFixed(2)}deg`);
   drawRudder(s.rudder);
-  if (now >= nextReadout) { readouts(s); nextReadout = now + S.rate; }
+  emit('frame', { s, pilot });
+  if (now >= nextReadout) { readouts(s); nextReadout = now + S.rate; emit('readout', { s, pilot, extremes, history }); }
 
   look.x += (look.tx - look.x) * 0.06; look.y += (look.ty - look.y) * 0.06;
-  const ry = S.yaw + S.yawSwing * Math.sin((camT / S.yawPeriod) * 2 * Math.PI) + look.x * 12 * S.pointer;
+  const ry = S.yaw * facing() + S.yawSwing * Math.sin((camT / S.yawPeriod) * 2 * Math.PI) + look.x * 12 * S.pointer;
   const rx = S.pitch + S.pitchSwing * Math.sin((camT / S.pitchPeriod) * 2 * Math.PI + 1.3) - look.y * 9 * S.pointer;
   rig.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
   rig.style.setProperty('--rx', `${rx.toFixed(2)}deg`);

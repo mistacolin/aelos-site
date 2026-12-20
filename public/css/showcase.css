@@ -4,6 +4,10 @@
 
 @font-face { font-family: "Geist Mono"; src: url("/fonts/GeistMono-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
 
+/* The phone screen and the app gauges in the page always use the app's own typefaces, so a
+   change to the site's fonts in site.css does not change how the app is shown. */
+.screen, .app { --sans: "Geist", ui-sans-serif, system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+
 body.showcase { overflow-x: hidden; }
 
 /* ---------- phone screen themes ----------
@@ -12,13 +16,13 @@ body.showcase { overflow-x: hidden; }
    sets data-screen on <html>: it matches the page until the visitor picks one with the
    switch by the phone. The page itself only follows the system setting (site.css), and
    the phone's hardware stays dark. */
-:root {
+:root, [data-screen=dark] {
   --a-screen: #0a0e13; --a-card: #12171e; --a-card-edge: #1a2026; --a-chip-bg: #10151b; --a-round-edge: #232b33;
   --a-hair: rgba(255,255,255,0.07); --a-border: #2a323a;
   --a-num: #f4f7fa; --a-num-dim: #9aa6b2; --a-text: #f2f5f6; --a-text2: #c5cdd3; --a-text3: #9aa4ad;
   --a-live: #47cd89; --a-stbd: #2fbf71; --a-port: #f0584b;
   --a-wind-a: #f4e000; --a-wind-a-label: #1c1a00; --a-wind-t: #f59324; --a-wind-t-label: #2a1500;
-  --a-dial-face: transparent; --a-trend: #2e90fa; --a-trend-fill: #1570ef;
+  --a-dial-face: transparent; --a-trend: #2e90fa; --a-trend-fill: #1570ef; --a-accent: #1f93ff;
   --a-sh: 1;                 /* strength of the drop shadows under floating layers */
   /* backdrop glow: its colour comes from the screen, its strength from the screen and the page */
   --glow-rgb: 21, 112, 239; --glow-screen: 1; --glow-page: 1;
@@ -29,7 +33,8 @@ body.showcase { overflow-x: hidden; }
   --a-hair: rgba(16,24,40,0.08); --a-border: #c5cdd3;
   --a-num: #161b22; --a-num-dim: #69727d; --a-text: #1a2026; --a-text2: #3e474f; --a-text3: #545e68;
   --a-live: #079455; --a-stbd: #17924f; --a-port: #d92d20;
-  --a-dial-face: #ffffff;
+  --a-wind-a: #f4e000; --a-wind-a-label: #1c1a00; --a-wind-t: #f59324; --a-wind-t-label: #2a1500;
+  --a-dial-face: #ffffff; --a-trend: #2e90fa; --a-trend-fill: #1570ef; --a-accent: #005fd1;
   --a-sh: 0.22;
 }
 [data-screen=night] {
@@ -38,7 +43,7 @@ body.showcase { overflow-x: hidden; }
   --a-num: #ff7257; --a-num-dim: #b8533f; --a-text: #ff6f54; --a-text2: #d65a43; --a-text3: #a8442f;
   --a-live: #ff7a5c; --a-stbd: #ff7256; --a-port: #c23a2b;
   --a-wind-a: #ff7a60; --a-wind-a-label: #2a0600; --a-wind-t: #cf4634; --a-wind-t-label: #2a0600;
-  --a-trend: #ff5a40; --a-trend-fill: #ff4326;
+  --a-dial-face: transparent; --a-trend: #ff5a40; --a-trend-fill: #ff4326; --a-accent: #ff5a40; --a-sh: 1;
   --glow-rgb: 255, 67, 38; --glow-screen: 0.35;
 }
 
@@ -267,7 +272,7 @@ main.copy { max-width: none; width: auto; margin: 0; place-content: center start
 /* side by side: sit the copy 150px lower and up to 200px closer to the phone
    (the leftward shift eases off as the window narrows so the text never runs under the phone) */
 @media (min-width: 56.01rem) {
-  .copy { translate: clamp(-200px, (100vw - 56rem) * -0.5, 0px) 150px; }
+  .copy { translate: clamp(-200px, (100vw - 56rem) * -0.5, 0px) 170px; }
 }
 
 @media (max-width: 56rem) {
@@ -276,10 +281,10 @@ main.copy { max-width: none; width: auto; margin: 0; place-content: center start
      The stage overlaps the copy by its negative margin; the phone is a fixed size here
      (the scale below undoes the stage-height fit in showcase.js). */
   .stage {
-    height: 33rem; min-height: 0; margin-bottom: -7rem;
+    height: 33rem; min-height: 0; margin-bottom: -5.8rem;
     background: radial-gradient(60% 50% at calc(100% - 9.2rem) 50%, rgba(var(--glow-rgb), calc(var(--glow, 0.13) * var(--glow-screen) * var(--glow-page))), transparent 70%);
   }
-  .rig { scale: 1.18; translate: calc(50vw - 9.2rem) 2.25rem; }
+  .rig { scale: 1.18; translate: calc(50vw - 9.2rem) 1.05rem; }
   .copy { position: relative; z-index: 1; padding-top: 0; pointer-events: none; }
   /* stacked: the phone is a fixed size measured from the right edge, and so is the switch beside it */
   .themes { right: calc(9.2rem + 128px); top: 3.75rem; }
@@ -287,8 +292,8 @@ main.copy { max-width: none; width: auto; margin: 0; place-content: center start
 
 /* small phones: a smaller phone again, so its lower left corner clears the name */
 @media (max-width: 26.5rem) {
-  .stage { margin-bottom: -12rem; }
-  .rig { scale: 1; translate: calc(50vw - 8rem) 0; }
+  .stage { margin-bottom: -10.8rem; }
+  .rig { scale: 1; translate: calc(50vw - 8rem) -1.2rem; }
   .themes { right: calc(8rem + 102px); }
 }
 

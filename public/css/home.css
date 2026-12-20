@@ -1,0 +1,314 @@
+/* aelos.app home page: the sections below the hero. Uses the page colours from site.css, so it
+   follows the visitor's light or dark setting. Figures are drawn in HTML and SVG, not screenshots. */
+
+/* On the home page <main> wraps the hero and every section; undo the centred column site.css gives main. */
+body.home { grid-template-columns: minmax(0, 1fr); }
+main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0; place-content: normal; justify-items: normal; gap: 0; }
+.home .copy { place-content: center start; }
+
+.home .copy .lede { margin-top: -0.6rem; } /* sit the one-liner closer under the name */
+.hero-meta { margin: 0.5rem 0 0; display: grid; gap: 0.35rem; font-family: var(--sans); font-size: 0.75rem; color: var(--fog); }
+.hero-meta b { font-weight: 400; color: var(--chalk); }
+
+/* ---------- section frame ---------- */
+.band { padding: clamp(4rem, 10vw, 8rem) clamp(1.5rem, 6vw, 4rem); }
+.band-in {
+  max-width: 70rem; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2.5rem, 6vw, 6rem); align-items: center;
+}
+.band.flip .band-text { order: 2; }
+.band-text { display: grid; gap: 1.25rem; justify-items: start; }
+
+.idx { margin: 0; display: flex; gap: 0.75rem; align-items: baseline; font-family: var(--sans); font-size: 0.75rem; color: var(--fog); }
+.idx b { font-weight: 400; color: var(--wind); }
+
+.band h2 { margin: 0; font-family: var(--display); font-size: clamp(2rem, 4.2vw, 3.25rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; }
+.intro { margin: 0; font-size: 1.125rem; color: var(--fog); max-width: 44ch; }
+
+.points { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 1.1rem; }
+.points li { display: grid; grid-template-columns: 0.5rem 1fr; column-gap: 0.9rem; max-width: 46ch; }
+.points li::before { content: ""; width: 0.5rem; height: 0.5rem; margin-top: 0.5rem; background: var(--wind); border-radius: 2px; }
+.points strong { display: block; font-weight: 600; }
+.points span { color: var(--fog); }
+.note { margin: 0; font-size: 0.875rem; color: var(--fog); max-width: 46ch; }
+
+.fig { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 24px 48px var(--surface-shadow); }
+.mono { font-family: var(--mono); }
+.lab { font-family: var(--sans); font-size: 0.6875rem; color: var(--fog); }
+
+/* ---------- 03 sources ---------- */
+.sources { display: grid; }
+.sources > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.25rem 1.25rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.sources > div:first-child { border-top: 0; padding-top: 0; }
+.sources dt { font-family: var(--mono); font-size: 0.875rem; color: var(--chalk); }
+.sources dd { margin: 0; color: var(--fog); font-size: 0.9375rem; }
+.sources dd b { display: block; font-weight: 400; color: var(--chalk); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line); list-style: none; }
+.chips li { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.04em; padding: 0.35rem 0.7rem; border: 1px solid var(--line); border-radius: 99px; color: var(--fog); }
+
+/* ---------- 05 away from the boat ---------- */
+.link { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.75rem; align-items: center; }
+.node { border: 1px solid var(--line); border-radius: 14px; padding: 1rem; background: var(--ink); display: grid; gap: 0.35rem; }
+.node b { font-weight: 600; }
+.node span { color: var(--fog); font-size: 0.875rem; }
+.wire { display: grid; justify-items: center; gap: 0.4rem; min-width: 5.5rem; }
+.wire i { display: block; width: 100%; height: 0; border-top: 1px dashed var(--fog); }
+.wire svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: var(--wind); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- 06 on the way ---------- */
+.soon .band-in { align-items: start; }
+.anchor-plot .lab { display: flex; justify-content: space-between; margin-top: 0.75rem; }
+.soon-list { max-width: 70rem; margin: clamp(2.5rem, 6vw, 4.5rem) auto 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.soon-list li { padding: 1.5rem 1.5rem 1.5rem 0; display: grid; gap: 0.4rem; align-content: start; }
+.soon-list strong { font-weight: 600; }
+.soon-list span { color: var(--fog); font-size: 0.9375rem; }
+.soon-foot { max-width: 70rem; margin: 1rem auto 0; }
+
+/* ---------- closing ---------- */
+.close .band-in { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 1.5rem; }
+.close h2 { max-width: 16ch; }
+.reqs { margin: 0.5rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.25rem 2.5rem; width: 100%; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.reqs li { display: grid; gap: 0.25rem; color: var(--fog); font-size: 0.9375rem; }
+.reqs b { font-family: var(--sans); font-weight: 400; font-size: 0.75rem; color: var(--chalk); }
+
+/* ---------- live app gauges in the section figures ----------
+   These are the app's own gauges, drawn flat: same geometry, type and colours as the phone in
+   the hero (the --a-* theme variables in showcase.css), built and fed by js/home.js from the
+   phone's simulation. An .app panel is laid out in the app's design pixels: --px is one design
+   pixel, scaled so that --w of them (390 by default, the phone's width) span the panel. */
+.app { container-type: inline-size; background: var(--a-screen); color: var(--a-text); border: 1px solid var(--a-hair); border-radius: 18px; font-family: var(--sans); overflow: hidden; }
+.app-in { --px: calc(100cqw / var(--w, 390)); padding: calc(15 * var(--px)); display: grid; gap: calc(12 * var(--px)); }
+.app b { font-family: var(--mono); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.app u { text-decoration: none; font-family: var(--mono); font-weight: 400; color: var(--a-text3); }
+
+.ap-dial { display: block; width: 100%; height: auto; overflow: visible; }
+.ap-dial .hard { filter: drop-shadow(0 6px 7px rgba(0,0,0,calc(0.5 * var(--a-sh)))); }
+.ap-dial .soft { filter: drop-shadow(0 3px 4px rgba(0,0,0,calc(0.4 * var(--a-sh)))); }
+.ap-c .n { font: 600 46px var(--mono); letter-spacing: -0.02em; fill: var(--a-num); }
+.ap-c .u { font: 400 13px var(--mono); fill: var(--a-text3); }
+.ap-k { font: 600 12px var(--sans); fill: var(--a-text); }
+.ap-v .n { font: 600 30px var(--mono); letter-spacing: -0.02em; fill: var(--a-num); }
+.ap-v .d { font: 400 20px var(--mono); fill: var(--a-num); }
+.ap-v .s { font: 400 9px var(--mono); fill: var(--a-text3); }
+.ap-v .u { font: 400 10px var(--mono); fill: var(--a-text3); }
+
+.ap-tiles { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: calc(7.5 * var(--px)); }
+.ap-tile { position: relative; aspect-ratio: 115 / 114; border-radius: calc(10 * var(--px)); background: var(--a-card); border: 1px solid var(--a-card-edge); overflow: hidden; box-shadow: 0 calc(10 * var(--px)) calc(18 * var(--px)) rgba(0,0,0,calc(0.35 * var(--a-sh))); }
+.ap-trend { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ap-trend .f { fill: var(--a-trend-fill); opacity: 0.22; }
+.ap-trend .l { fill: none; stroke: var(--a-trend); stroke-width: 1.4; }
+.ap-cap { position: absolute; left: 0; right: 0; top: calc(6 * var(--px)); padding: 0 calc(9 * var(--px)); display: flex; justify-content: space-between; font-size: calc(12 * var(--px)); font-weight: 600; line-height: 1.5; }
+.ap-cap u { font-size: calc(10 * var(--px)); }
+.ap-big { position: absolute; left: 0; right: 0; top: calc(30 * var(--px)); text-align: center; text-shadow: 0 calc(8 * var(--px)) calc(16 * var(--px)) rgba(0,0,0,calc(0.6 * var(--a-sh))); }
+.ap-big b { font-size: calc(42 * var(--px)); line-height: 1.1; }
+.ap-foot { position: absolute; left: 0; right: 0; bottom: calc(6 * var(--px)); padding: 0 calc(9 * var(--px)); display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: calc(9 * var(--px)); line-height: 1.5; color: var(--a-text3); }
+.ap-foot i { font-style: normal; font-size: calc(8 * var(--px)); color: var(--a-text2); }
+.ap-foot em { font-style: normal; margin: 0 calc(5 * var(--px)) 0 calc(2 * var(--px)); }
+.ap-tile.stale .ap-big b { color: var(--a-text3); opacity: 0.7; }
+.ap-tile.stale .ap-foot { visibility: hidden; }
+/* edit mode's empty cell */
+.ap-add { grid-column: span 2; border: 1px dashed var(--a-border); border-radius: calc(10 * var(--px)); display: grid; place-content: center; justify-items: center; gap: calc(4 * var(--px)); color: var(--a-text3); font-size: calc(12 * var(--px)); font-weight: 600; }
+.ap-add b { font-family: var(--sans); font-weight: 400; font-size: calc(30 * var(--px)); line-height: 1; color: var(--a-text2); }
+.ap-dots { display: flex; justify-content: center; gap: calc(6 * var(--px)); padding-top: calc(2 * var(--px)); }
+.ap-dots i { width: calc(6 * var(--px)); height: calc(6 * var(--px)); border-radius: 50%; background: var(--a-text3); opacity: 0.35; }
+.ap-dots i:first-child { background: var(--a-num); opacity: 1; }
+
+/* a block three cells wide and (usually) three tall, the footprint of the wind compass */
+.ap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: calc(115 * var(--px)); gap: calc(7.5 * var(--px)); }
+.ap-grid .ap-tile { aspect-ratio: auto; }
+/* a 2x2 tile keeps the header and footer at their normal size, as in the app; only the number grows */
+.ap-tile.x2 .ap-big { top: calc(26 * var(--px)); bottom: calc(24 * var(--px)); display: grid; place-items: center; }
+.ap-tile.x2 .ap-big b { font-size: calc(96 * var(--px)); line-height: 1; }
+
+/* tank level (the app's LevelGauge, 1 cell wide and 2 tall): the bar fills from the bottom and
+   the icon and number inside it turn to the card colour where the fill has passed them */
+.ap-level .trk { position: absolute; left: calc(10 * var(--px)); right: calc(10 * var(--px)); top: calc(32 * var(--px)); bottom: calc(10 * var(--px)); border-radius: calc(12 * var(--px)); overflow: hidden; background: color-mix(in srgb, var(--a-num) 5.5%, transparent); }
+.ap-level .in { position: absolute; left: 0; right: 0; bottom: 0; height: calc(195.5 * var(--px)); display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: calc(6.3 * var(--px)); padding-bottom: calc(8.4 * var(--px)); color: var(--a-num); }
+.ap-level .in svg { width: calc(21 * var(--px)); height: calc(21 * var(--px)); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ap-level .in b { font-size: calc(36 * var(--px)); font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+.ap-level .fill { position: absolute; left: 0; right: 0; bottom: 0; height: 0; overflow: hidden; background: var(--a-accent); transition: height 0.35s ease-out; }
+.ap-level .fill .in { color: var(--a-card); }
+/* small round dial (the app's ringless radial gauge) */
+.ap-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ap-ring path { fill: none; stroke-width: 13.3; stroke-linecap: round; }
+.ap-ring .t { stroke: var(--a-num); opacity: 0.055; }
+.ap-ring .f { stroke: var(--a-accent); transition: stroke-dasharray 0.35s ease-out; }
+.ap-ring text { font: 700 21px var(--mono); letter-spacing: -0.03em; fill: var(--a-num); text-anchor: middle; dominant-baseline: central; }
+
+/* switch tile */
+.ap-switch strong { position: absolute; left: calc(9 * var(--px)); top: calc(34 * var(--px)); font-size: calc(20 * var(--px)); font-weight: 600; color: var(--a-num); }
+.ap-switch button { position: absolute; right: calc(9 * var(--px)); bottom: calc(10 * var(--px)); width: calc(46 * var(--px)); height: calc(26 * var(--px)); border-radius: calc(13 * var(--px)); border: 1px solid var(--a-border); background: none; padding: 0; cursor: pointer; }
+.ap-switch button i { position: absolute; top: 50%; left: calc(3 * var(--px)); width: calc(19 * var(--px)); height: calc(19 * var(--px)); margin-top: calc(-9.5 * var(--px)); border-radius: 50%; background: var(--a-text3); transition: translate 0.2s ease, background 0.2s ease; }
+.ap-switch button[aria-checked=true] { border-color: var(--a-accent); }
+.ap-switch button[aria-checked=true] i { background: var(--a-accent); translate: calc(19 * var(--px)) 0; }
+.ap-switch button:focus-visible { outline: 2px solid var(--a-num); outline-offset: 2px; }
+
+/* a page being built (section 02): nine empty cells, with tiles placed over them by cell
+   (--c, --r) and size in cells (--w, --h) so that moves and resizes can animate */
+.ap-build { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: calc(115 * var(--px)); gap: calc(7.5 * var(--px)); }
+.ap-build > i { border: 1px dashed var(--a-border); border-radius: calc(10 * var(--px)); display: grid; place-items: center; opacity: 0.7; }
+.ap-build > i::before { content: "+"; font-family: var(--sans); font-size: calc(22 * var(--px)); font-style: normal; color: var(--a-text3); opacity: 0.6; }
+.ap-build > .ap-tile { position: absolute; aspect-ratio: auto; left: calc(var(--c) * 122.5 * var(--px)); top: calc(var(--r) * 122.5 * var(--px)); width: calc(var(--w) * 122.5 * var(--px) - 7.5 * var(--px)); height: calc(var(--h) * 122.5 * var(--px) - 7.5 * var(--px)); opacity: 0; scale: 0.6; transition: opacity 0.35s ease, scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), width 0.6s cubic-bezier(0.3, 0.7, 0.2, 1), height 0.6s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.ap-build > .ap-tile.in { opacity: 1; scale: 1; }
+.ap-build .ap-big b { transition: font-size 0.6s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.ap-build .ap-trend, .ap-build .ap-foot { transition: opacity 0.5s ease; }
+.ap-build .no-trend .ap-trend, .ap-build .no-foot .ap-foot { opacity: 0; }
+
+/* autopilot panel, positioned as on the phone (its 596px offset removed) */
+.ap-pilot { position: relative; height: calc(230 * var(--px)); --pl: calc(5 * var(--px)); --pw: calc(52 * var(--px)); }
+.ap-pilot[data-mode=AUTO] { --pl: calc(57 * var(--px)); --pw: calc(149 * var(--px)); }
+.ap-pilot[data-mode=WIND] { --pl: calc(206 * var(--px)); --pw: calc(149 * var(--px)); }
+.ap-rudder { position: absolute; left: 0; right: 0; top: 0; height: calc(10 * var(--px)); border-radius: calc(5 * var(--px)); background: var(--a-card); border: 1px solid var(--a-hair); overflow: hidden; --tone: var(--a-text3); }
+.ap-rudder .fill { position: absolute; top: 0; bottom: 0; opacity: 0.42; background: var(--tone); }
+.ap-rudder i { position: absolute; top: 0; bottom: 0; width: calc(2 * var(--px)); margin-left: calc(-1 * var(--px)); background: var(--a-text3); opacity: 0.5; }
+.ap-rudder i[data-d="-20"] { left: 16.667%; } .ap-rudder i[data-d="-10"] { left: 33.333%; }
+.ap-rudder i[data-d="10"] { left: 66.667%; } .ap-rudder i[data-d="20"] { left: 83.333%; }
+.ap-rudder i.lit { opacity: 1; background: var(--tone); }
+.ap-rudder i.mid { left: 50%; background: var(--mid, var(--a-text3)); opacity: var(--mid-o, 0.5); }
+.ap-key { position: absolute; top: calc(19 * var(--px)); height: calc(155 * var(--px)); width: calc(58 * var(--px)); left: var(--l); border-radius: calc(14 * var(--px)); background: var(--a-card); border: 1px solid var(--a-hair); display: grid; place-content: center; justify-items: center; gap: calc(5 * var(--px)); box-shadow: 0 calc(10 * var(--px)) calc(18 * var(--px)) rgba(0,0,0,calc(0.35 * var(--a-sh))); padding: 0; font: inherit; color: inherit; cursor: pointer; scale: 1; transition: scale 0.13s ease-in-out; }
+.ap-key svg { width: calc(28 * var(--px)); height: calc(28 * var(--px)); fill: none; stroke: var(--a-num); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ap-key span { font-family: var(--mono); font-weight: 600; font-size: calc(12 * var(--px)); color: var(--a-text3); transition: opacity 0.24s; }
+.ap-key::before { content: ""; position: absolute; inset: 0; border-radius: calc(13 * var(--px)); background: var(--a-num); opacity: 0; transition: opacity 0.13s ease-in-out; }
+.ap-key > * { position: relative; }
+.ap-key.held { scale: 0.93; }
+.ap-key.held::before { opacity: 1; }
+.ap-key.held svg { stroke: var(--a-card); stroke-width: 1.8; }
+.ap-key.held span { color: var(--a-card); }
+.ap-pilot[data-mode=STANDBY] .ap-key { cursor: default; }
+.ap-pilot[data-mode=STANDBY] .ap-key svg { stroke: var(--a-num-dim); }
+.ap-pilot[data-mode=STANDBY] .ap-key span { opacity: 0.4; }
+.ap-key:focus-visible, .ap-seg:focus-visible { outline: 2px solid var(--a-num); outline-offset: 2px; }
+.ap-hdg { position: absolute; left: calc(124 * var(--px)); width: calc(112 * var(--px)); top: calc(19 * var(--px)); height: calc(155 * var(--px)); display: grid; place-content: center; justify-items: center; text-align: center; font-size: calc(12 * var(--px)); font-weight: 600; text-shadow: 0 calc(8 * var(--px)) calc(16 * var(--px)) rgba(0,0,0,calc(0.6 * var(--a-sh))); }
+.ap-hdg span { display: block; }
+.ap-hdg b { font-size: calc(32 * var(--px)); line-height: calc(38 * var(--px)); }
+.ap-hdg sup { font-family: var(--mono); font-size: calc(19 * var(--px)); line-height: 1; vertical-align: 0.4em; }
+.ap-hdg sub { font-family: var(--mono); font-size: calc(9 * var(--px)); line-height: 1; color: var(--a-text3); margin-left: calc(-7 * var(--px)); }
+.ap-hdg .live div { transform-origin: 50% 0; transition: transform 0.29s cubic-bezier(0.4,0,0.2,1), margin 0.29s cubic-bezier(0.4,0,0.2,1); }
+.ap-hdg .target { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.29s cubic-bezier(0.4,0,0.2,1), opacity 0.29s, margin 0.29s; }
+.ap-pilot:not([data-mode=STANDBY]) .ap-hdg .live div { transform: scale(0.6); margin-bottom: calc(-15 * var(--px)); }
+.ap-pilot:not([data-mode=STANDBY]) .ap-hdg .target { max-height: calc(64 * var(--px)); opacity: 1; margin-top: calc(6 * var(--px)); }
+.ap-mode { position: absolute; left: 0; right: 0; top: calc(182 * var(--px)); height: calc(48 * var(--px)); border-radius: calc(14 * var(--px)); background: var(--a-card); border: 1px solid var(--a-hair); padding: calc(4 * var(--px)); display: flex; box-shadow: 0 calc(10 * var(--px)) calc(18 * var(--px)) rgba(0,0,0,calc(0.35 * var(--a-sh))); }
+.ap-seg { flex: 1; display: grid; place-items: center; font: 700 calc(14 * var(--px)) var(--sans); letter-spacing: calc(1 * var(--px)); color: var(--a-text2); background: none; border: 0; padding: 0; cursor: pointer; border-radius: calc(10 * var(--px)); }
+.ap-seg.power { flex: 0 0 calc(52 * var(--px)); }
+.ap-seg svg { width: calc(20 * var(--px)); height: calc(20 * var(--px)); fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ap-pill { position: absolute; top: calc(187 * var(--px)); height: calc(38 * var(--px)); left: var(--pl); width: var(--pw); border-radius: calc(10 * var(--px)); background: var(--a-num); overflow: hidden; pointer-events: none; box-shadow: 0 calc(8 * var(--px)) calc(14 * var(--px)) rgba(0,0,0,calc(0.4 * var(--a-sh))); transition: left 0.3s cubic-bezier(0.4,0,0.2,1), width 0.3s cubic-bezier(0.4,0,0.2,1); }
+.ap-knock { position: absolute; top: 0; bottom: 0; width: calc(350 * var(--px)); left: calc(calc(5 * var(--px)) - var(--pl)); display: flex; transition: left 0.3s cubic-bezier(0.4,0,0.2,1); }
+.ap-knock .ap-seg { color: var(--a-card); }
+
+/* anchor plot */
+.ap-anchor { display: block; width: 100%; height: auto; }
+.ap-anchor .ring { fill: none; stroke: var(--a-text3); stroke-width: 1.5; stroke-dasharray: 4 6; }
+.ap-anchor .inner { fill: none; stroke: var(--a-num); opacity: 0.08; }
+.ap-anchor .rode { stroke: var(--a-text3); stroke-width: 1.2; opacity: 0.6; }
+.ap-anchor .trail { fill: none; stroke: var(--a-trend); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ap-anchor .mark { fill: var(--a-wind-a); }
+.ap-anchor .boat { fill: var(--a-num); }
+
+/* how the panels sit inside each figure */
+/* A horizontal theme switch above one gauge (section 01). Same look as the switch by the phone
+   (.themes in showcase.css), laid out in a row; js/home.js sets --pick and the gauge's theme. */
+.modes { display: flex; justify-content: center; margin-top: 1.25rem; }
+.modes-seg { position: relative; display: flex; padding: 4px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 18px var(--surface-shadow); }
+.modes button { width: 2.75rem; height: 2.25rem; display: grid; place-items: center; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--fog); cursor: pointer; position: relative; transition: color 0.25s ease; }
+.modes button svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.modes button:hover { color: var(--chalk); }
+.modes button[data-gauge-set=night] { color: #ff5a40; }
+.modes button[aria-pressed=true] { color: var(--surface); }
+.modes button:focus-visible { outline: 2px solid var(--wind); outline-offset: 2px; }
+.modes-seg::before { content: ""; position: absolute; left: 4px; top: 4px; width: 2.75rem; height: 2.25rem; border-radius: 10px; background: var(--chalk); translate: calc(2.75rem * var(--pick, 1)) 0; transition: translate 0.3s cubic-bezier(0.3, 0.7, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) { .modes-seg::before, .modes button { transition: none; } }
+/* a figure that is just one app panel drops its own frame, so the panel is not boxed twice */
+.fig.bare { background: none; border: 0; padding: 0; box-shadow: none; }
+.fig.bare > .app { box-shadow: 0 24px 48px var(--surface-shadow); border-radius: 26px; }
+.fig.bare > .lab { display: flex; justify-content: space-between; margin-top: 0.9rem; }
+.fig > .app { max-width: 24rem; margin: 0 auto; }
+/* carousel of app panels */
+/* the gauges on top; under them, the theme switch on the left and the carousel dots on the right */
+.reel { max-width: 24rem; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; align-items: center; row-gap: 0.9rem; }
+.reel-track { grid-column: 1 / -1; min-width: 0; }
+.reel .modes { margin: 0; justify-self: start; }
+/* the round play control under the page-building animation: pause, play or replay */
+/* syncing between devices: a phone in front, and a tablet that slides out from behind it */
+.sync { position: relative; aspect-ratio: 1.52; max-width: 34rem; margin: 0 auto; container-type: inline-size; }
+.dev { position: absolute; box-sizing: border-box; background: #0c0e11; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 24px 48px var(--surface-shadow); }
+.dev-in { height: 100%; box-sizing: border-box; background: var(--a-screen); overflow: hidden; display: flex; }
+.dev .app { flex: 1; min-width: 0; border: 0; border-radius: 0; background: none; }
+.dev.tablet { right: 0; top: 5%; width: 82%; aspect-ratio: 1.61; padding: 1.7cqw; border-radius: 3.4cqw; opacity: 0; translate: -20% 0; scale: 0.9; transition: opacity 0.6s ease, translate 0.9s cubic-bezier(0.3, 0.7, 0.2, 1), scale 0.9s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.dev.tablet .dev-in { border-radius: 1.8cqw; align-items: center; }
+.dev.phone { inset: auto auto 0 0; /* also undoes .phone { inset: 0 } from the hero's phone in showcase.css */ width: 25%; aspect-ratio: 9 / 18.6; padding: 0.9cqw; border-radius: 4.2cqw; translate: 150% -12%; transition: translate 0.9s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.dev.phone .dev-in { border-radius: 3.4cqw; flex-direction: column; padding-top: 2.6cqw; }
+.dev.phone .app { flex: none; }
+.sync.s1 .dev.tablet { opacity: 1; translate: 0 0; scale: 1; }
+.sync.s1 .dev.phone { translate: 0 0; }
+.sync .tablet .ap-grid > * { opacity: 0; scale: 0.6; transition: opacity 0.3s ease, scale 0.4s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.sync.s2 .tablet .ap-grid > * { opacity: 1; scale: 1; transition-delay: calc(var(--i) * 110ms); }
+.sync + .build-ctl { max-width: 34rem; }
+.build-ctl { max-width: 24rem; margin: 0.9rem auto 0; display: flex; justify-content: flex-end; opacity: 0; transition: opacity 0.4s ease; }
+.build-ctl.on { opacity: 1; }
+.build-ctl button { width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; color: var(--chalk); background: color-mix(in srgb, var(--chalk) 12%, transparent); transition: background 0.2s ease; }
+.build-ctl button:hover { background: color-mix(in srgb, var(--chalk) 20%, transparent); }
+.build-ctl button:focus-visible { outline: 2px solid var(--wind); outline-offset: 2px; }
+.build-ctl svg { width: 1rem; height: 1rem; display: none; }
+.build-ctl [data-state=pause] .i-pause, .build-ctl [data-state=play] .i-play, .build-ctl [data-state=replay] .i-replay { display: block; }
+.reel-track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 26px; box-shadow: 0 24px 48px var(--surface-shadow); overscroll-behavior-x: contain; }
+.reel-track::-webkit-scrollbar { display: none; }
+.reel-track > .app { flex: 0 0 100%; scroll-snap-align: center; border-radius: 26px; }
+.reel-dots { display: flex; justify-self: end; margin-right: 0.3rem; }
+.reel-dots button { height: 1.5rem; padding: 0 0.2rem; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+/* each dot is a small track; the active one stretches into a pill whose fill is the timer */
+.reel-dots button::before { content: ""; grid-area: 1 / 1; width: 0.4rem; height: 0.4rem; border-radius: 0.2rem; background: color-mix(in srgb, var(--fog) 45%, transparent); transition: width 0.3s ease; }
+.reel-dots button::after { content: ""; grid-area: 1 / 1; justify-self: start; width: 0; height: 0.4rem; border-radius: 0.2rem; background: var(--chalk); }
+.reel-dots button[aria-pressed=true]::before { width: 1.6rem; }
+.reel-dots button[aria-pressed=true]::after { width: 1.6rem; }
+.reel.running .reel-dots button[aria-pressed=true]::after { animation: reel-fill var(--dwell, 4500ms) linear both; }
+@keyframes reel-fill { from { width: 0.4rem; } to { width: 1.6rem; } }
+.reel-dots button:focus-visible { outline: 2px solid var(--wind); outline-offset: -2px; border-radius: 0.5rem; }
+
+.fig > .app.wide { max-width: none; }
+.link + .app { margin-top: 0.75rem; }
+
+/* ---------- reveal on scroll (js/home.js adds .in; without script everything is simply visible) ---------- */
+.reveal-on .band-in > *, .reveal-on .soon-list { opacity: 0; translate: 0 1.25rem; transition: opacity 0.6s ease, translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.reveal-on .band-in > :nth-child(2) { transition-delay: 0.12s; }
+.reveal-on .soon-list { transition-delay: 0.2s; }
+.reveal-on .band.in .band-in > *, .reveal-on .band.in .soon-list { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .reveal-on .band-in > *, .reveal-on .soon-list { opacity: 1; translate: none; transition: none; } }
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 56rem) {
+  .band-in { grid-template-columns: minmax(0, 1fr); }
+  .band.flip .band-text { order: 0; }
+  #glance .fig, #pages .fig, #sync .fig { order: -1; } /* figure above the text when stacked */
+  .hero-meta { pointer-events: none; }
+}
+@media (max-width: 30rem) {
+  .link { grid-template-columns: 1fr; }
+  .wire { grid-template-columns: 1fr auto 1fr; align-items: center; min-width: 0; }
+  .wire .lab { display: none; }
+  .sources > div { grid-template-columns: 1fr; }
+}
+
+/* Desktop hero: the phone and the copy are one group hung from the centre line of the page,
+   so widening or narrowing the window moves them together and the space between them only
+   changes with the phone's size (--ps, its fitted scale, from showcase.js). The phone's
+   centre sits 390px * --ps left of the centre line; the copy starts 8px left of it, 60px
+   below the middle. The theme icons (hidden for now) sit just off the phone's far edge. */
+@media (min-width: 56.01rem) {
+  .home .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .home .rig { justify-self: end; translate: calc(195px - 390px * var(--ps, 0.77)) 0; }
+  .home .stage { background: radial-gradient(70% 50% at calc(100% - 390px * var(--ps, 0.77)) 50%, rgba(var(--glow-rgb), calc(var(--glow, 0.13) * var(--glow-screen) * var(--glow-page))), transparent 70%); }
+  .home .copy { padding-left: 0; translate: -8px 60px; }
+  .home .themes { right: calc(540px * var(--ps, 0.77) + 5.25rem); }
+}
+
+/* ---------- store buttons (hero and closing section) ---------- */
+.store { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.25rem; margin-top: 1rem; }
+/* Apple's official badge, unmodified (img/app-store-badge.svg). Keep it at least 40px tall. */
+.store-btn { display: block; border-radius: 0.6rem; transition: translate 0.15s ease; }
+.store-btn img { display: block; height: 3.125rem; width: auto; }
+.store-btn:hover { translate: 0 -1px; }
+.store-btn:focus-visible { outline: 2px solid var(--wind); outline-offset: 3px; }
+.store-soon { display: grid; gap: 0.15rem; font-size: 0.8125rem; color: var(--fog); }
+.store-soon b { font-family: var(--sans); font-weight: 400; font-size: 0.6875rem; color: var(--chalk); }
+@media (max-width: 56rem) { .home .copy .store { pointer-events: auto; } }

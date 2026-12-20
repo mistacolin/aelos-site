@@ -20,7 +20,9 @@
   function pageTheme() { return forcedPage || (system.matches ? 'light' : 'dark'); }
   function apply() {
     var page = pageTheme();
-    var screen = forcedScreen || stored() || page;
+    // A page whose switch is hidden (<html data-switch="off">) ignores a remembered pick,
+    // so nobody is left on a theme they can no longer change.
+    var screen = forcedScreen || (root.dataset.switch === 'off' ? null : stored()) || page;
     root.dataset.theme = page;
     root.dataset.screen = screen;
     var meta = document.querySelector('meta[name="theme-color"]');

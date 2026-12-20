@@ -13,8 +13,13 @@
   --wind: #f2df00;
   --surface: #12171e;                       /* raised controls on the page */
   --surface-shadow: rgba(0, 0, 0, 0.35);
+  /* Typefaces. Geist is served from /fonts. A Google Fonts family goes first in the list once its
+     stylesheet link is in the pages' <head>; Geist then stays as the fallback while it loads.
+     --display is for headings, --sans for text, --mono for labels and figures. The phone and the
+     app gauges keep the app's own Geist whatever is set here (see --app-sans in showcase.css). */
   --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --display: var(--sans);
 }
 
 /* Page theme: js/theme.js sets data-theme on <html> from the visitor's system light/dark setting. */
@@ -59,6 +64,7 @@ main {
 }
 
 h1 {
+  font-family: var(--display);
   margin: 0;
   font-size: clamp(2.5rem, 8vw, 4.5rem);
   font-weight: 600;

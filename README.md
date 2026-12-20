@@ -2,17 +2,19 @@
 
 The public website for Aelos, the sailing instruments app from Pelorus Labs LLC. Plain HTML and CSS in `public/`, no build step. Same setup as `peloruslabs-site`.
 
-Right now it is a "coming soon" page (marked `noindex`) with the layered 3D phone: a live, tappable mock of the Aelos gauges screen driven by a small sailing simulation.
+Right now it is a one-page site for an app that is not out yet (marked `noindex`). The hero is the layered 3D phone: a live, tappable mock of the Aelos gauges screen driven by a small sailing simulation. Below it are six sections (reading at a glance, building pages, supported gateways, autopilot, remote viewing, and what is on the way) and a closing section.
 
 | URL | File | What |
 |---|---|---|
-| `/` | `public/index.html` | Home page with the 3D phone |
+| `/` | `public/index.html` | Home page: the 3D phone, then the feature sections |
 | `/privacy` | `public/privacy.html` | Privacy policy. Privacy URL for App Store Connect and Play Console |
 | `/support` | `public/support.html` | Support page. Support URL for the store listings |
 | `/showcase` | `public/showcase.html` | Tuning page: the same phone plus a control panel for every setting |
 | anything else | `public/404.html` | |
 
 The phone's markup is duplicated in `index.html` and `showcase.html`; change both together. Its styles are in `public/css/showcase.css`, the animation in `public/js/showcase.js`, and every default value in `public/js/settings.js`. Any setting can be overridden in the URL on either page (for example `/?yaw=-10`).
+
+The home page's sections are styled in `public/css/home.css` and fade in on scroll through `public/js/home.js`. Their figures are live app gauges, not screenshots: `home.js` builds them (any element with `class="app"` and a `data-app` list), `home.css` styles them with the phone's theme colours, and they show the same readings as the phone because `showcase.js` publishes its simulation on the feed in `public/js/gaugekit.js`, which also holds the shared wind dial drawing. The autopilot panel in the page steers the same simulated boat as the phone. Feature claims follow the app's store listing and the Support page; the "On the way" section lists features that exist in the app but are not in the first release, so check it against the app before each launch.
 
 ## Themes
 
@@ -45,6 +47,7 @@ GitHub Pages, deployed by `.github/workflows/deploy.yml` on every push to `main`
   - Remove the two parked `A` records on `@`, then add four `A` records on `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
   - Change the `www` `CNAME` to `mistacolin.github.io`.
 - [ ] Wait for GitHub to issue the certificate, then turn on "Enforce HTTPS" in the repo's Pages settings. `.app` domains only load over HTTPS, so the site will not open in a browser until the certificate exists.
+- [ ] **The live site says the app is out before it is.** Pushed on 2026-12-20 at Colin's request, ahead of App Store approval. The store buttons link to `https://apps.apple.com/app/id6782714396` (the ID is `ascAppId` in the app repo's `eas.json`), which will not resolve until the app is approved. Check both buttons once it is.
 - [ ] **Privacy policy placeholders.** Three values are highlighted on `/privacy` (search `class="confirm"`): effective date, Supabase region, backup retention. Fill them before the privacy URL goes into App Store Connect or Play Console.
 - [ ] Build the real site, then remove the `noindex` meta tag from `public/index.html`.
 

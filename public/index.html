@@ -1,28 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-switch="off">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aelos | Instruments for your sailboat</title>
-<meta name="description" content="Aelos turns your phone or tablet into sailing instruments. Coming soon to the App Store and Google Play.">
+<meta name="description" content="Aelos turns your iPhone or iPad into sailing instruments: wind, depth, speed, heading and autopilot control. On the App Store now. Android is coming soon.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#080b0f">
 <link rel="icon" href="/img/aelos-icon.webp" type="image/webp">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<script src="/js/theme.js?v=7"></script>
-<link rel="stylesheet" href="/css/site.css?v=7">
-<link rel="stylesheet" href="/css/showcase.css?v=7">
+<script src="/js/theme.js?v=40"></script>
+<!-- Google Fonts. To change the site's typefaces: put the families in the stylesheet link below
+     (same link in every page), then name them in --display, --sans and --mono at the top of css/site.css. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=FAMILY:wght@400;600&display=swap"> -->
+<link rel="stylesheet" href="/css/site.css?v=40">
+<link rel="stylesheet" href="/css/showcase.css?v=40">
+<link rel="stylesheet" href="/css/home.css?v=40">
+<script>document.documentElement.classList.add('reveal-on')</script>
 </head>
-<body class="showcase">
+<body class="showcase home">
+<main class="page">
 <div class="split">
-  <main class="copy">
+  <div class="copy">
     <img class="icon" src="/img/aelos-icon.webp" width="72" height="72" alt="">
-    <p class="label">Coming soon</p>
     <h1>Aelos</h1>
-    <p class="lede">Instruments for your sailboat. Wind, depth, speed and heading on the phone in your pocket.</p>
-  </main>
+    <p class="lede">Your boat's instruments, in your pocket.</p>
+    <div class="store">
+      <a class="store-btn" href="https://apps.apple.com/app/id6782714396" data-store="ios-hero"><img src="/img/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
+      <span class="store-soon">Android coming soon.</span>
+    </div>
+  </div>
 
   <section class="stage" id="stage" aria-label="Animated preview of the Aelos gauges screen">
+    <!-- Theme switch hidden for now. To bring it back, remove this comment's opening and closing lines
+         and take data-switch="off" off the <html> tag (it makes theme.js ignore a remembered pick).
     <div class="themes" role="group" aria-label="App theme shown on the phone">
       <div class="themes-seg">
         <button type="button" data-screen-set="light" aria-label="Light app theme" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg></button>
@@ -30,6 +43,7 @@
         <button type="button" data-screen-set="night" aria-label="Night app theme (red)" title="Night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
       </div>
     </div>
+    -->
     <div class="rig" id="rig">
       <div class="ground"></div>
       <div class="phone">
@@ -115,10 +129,177 @@
     </div>
   </section>
 </div>
+
+  <section class="band" id="glance">
+    <div class="band-in">
+      <div class="band-text">
+        <h2>Easy on the eyes, day or night</h2>
+        <p class="intro">Big numbers, plain labels, nothing decorative. Light for full sun, dark for dusk, red to keep your night vision.</p>
+      </div>
+      <figure class="fig bare" aria-label="Three sets of live gauges to swipe through: engine and battery, navigation, and tanks and power, with a switch for the light, dark and night themes">
+        <div class="reel"><div class="reel-track" tabindex="0">
+          <div class="app" data-name="Engine and battery" data-app="grid:sog,rpm@2x2,depth,soc,ah,float"></div>
+          <div class="app" data-name="Navigation gauges" data-app="grid:depth@2x2,sog,stw,hdg,tws,awa"></div>
+          <div class="app" data-name="Tanks and power" data-app="grid:fuel,water,soc,ah,batt,current,solar"></div>
+        </div>
+          <div class="modes" role="group" aria-label="Theme shown on this gauge"><div class="modes-seg"><button type="button" data-gauge-set="light" aria-label="Light theme" title="Light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg></button><button type="button" data-gauge-set="dark" aria-label="Dark theme" title="Dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><button type="button" data-gauge-set="night" aria-label="Night (red) theme" title="Night" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button></div></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band flip" id="pages">
+    <div class="band-in">
+      <div class="band-text">
+        <h2>Your pages, your way</h2>
+        <p class="intro">Add the gauges you want, at the size you want, on as many pages as you need. Portrait or landscape, phone or tablet.</p>
+      </div>
+      <figure class="fig bare" aria-label="Animation of a gauge page being built: an empty grid, a depth gauge added, enlarged and given a trend line, then more gauges until the page is full">
+        <div class="app" data-app="build"></div>
+        <div class="build-ctl"><button type="button" data-state="pause" aria-label="Pause the animation">
+          <svg class="i-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 2.9v10.2a.7.7 0 0 0 1.07.6l8-5.1a.7.7 0 0 0 0-1.2l-8-5.1A.7.7 0 0 0 5 2.9z"/></svg>
+          <svg class="i-replay" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.7-3.85"/><path d="M13.4 1.9v3h-3"/></svg>
+        </button></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="sync">
+    <div class="band-in">
+      <div class="band-text">
+        <h2>Set it up once</h2>
+        <p class="intro">Sign in and your pages, units and connections follow you to every device. Build a page on your phone and it is on your tablet too.</p>
+      </div>
+      <figure class="fig bare" aria-label="Animation of a phone showing a page of gauges; a tablet appears behind it and the same gauges fill its screen">
+        <div class="sync">
+          <div class="dev tablet"><div class="dev-in">
+            <div class="app" data-app="grid:depth@2x2,sog,stw,hdg,tws,awa"></div>
+            <div class="app" data-app="grid:fuel,water,soc,ah,batt,current,solar"></div>
+          </div></div>
+          <div class="dev phone"><div class="dev-in">
+            <div class="app" data-app="grid:depth@2x2,sog,stw,hdg,tws,awa,fuel,water,soc,ah,batt,current,solar"></div>
+          </div></div>
+        </div>
+        <div class="build-ctl"><button type="button" data-state="pause" aria-label="Pause the animation">
+          <svg class="i-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 2.9v10.2a.7.7 0 0 0 1.07.6l8-5.1a.7.7 0 0 0 0-1.2l-8-5.1A.7.7 0 0 0 5 2.9z"/></svg>
+          <svg class="i-replay" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.7-3.85"/><path d="M13.4 1.9v3h-3"/></svg>
+        </button></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="boat">
+    <div class="band-in">
+      <div class="band-text">
+        <h2>The gateway you already have</h2>
+        <p class="intro">Aelos reads from the Wi-Fi gateway or server that is already on your boat's network. There is nothing new to install on board.</p>
+        <ul class="points">
+          <li><div><strong>Several sources at once</strong><span>If two of them report the same reading, Aelos picks the best one.</span></div></li>
+          <li><div><strong>Not on the list?</strong><span>If your gateway shares NMEA 0183 over TCP or UDP, it will very likely work.</span></div></li>
+        </ul>
+      </div>
+      <figure class="fig" aria-label="The three kinds of data source Aelos supports, and the readings it shows">
+        <dl class="sources">
+          <div><dt>NMEA 0183</dt><dd><b>Over Wi-Fi, by TCP or UDP</b>Most Wi-Fi multiplexers and gateways</dd></div>
+          <div><dt>NMEA 2000</dt><dd><b>Through a Wi-Fi gateway on the backbone</b>Yacht Devices YDWG-02</dd></div>
+          <div><dt>Signal K</dt><dd><b>A Signal K server on the boat's network</b>Victron Cerbo GX</dd></div>
+        </dl>
+        <ul class="chips" aria-label="Readings"><li>Wind</li><li>Depth</li><li>Speed</li><li>Heading</li><li>GPS</li><li>Engine</li><li>Tanks</li><li>Batteries</li></ul>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band flip" id="autopilot">
+    <div class="band-in">
+      <div class="band-text">
+        <h2>Autopilot, carefully</h2>
+        <p class="intro">Engage, stand by and adjust your heading from the phone, on Raymarine Evolution pilots and pilots driven through a Signal K server.</p>
+        <ul class="points">
+          <li><div><strong>Off until you turn it on</strong><span>Control is enabled per connection, by you.</span></div></li>
+          <li><div><strong>Every command is checked</strong><span>Aelos compares what it asked for with what the pilot reports back.</span></div></li>
+          <li><div><strong>Standby is one tap away</strong><span>Always on screen while the pilot is engaged.</span></div></li>
+        </ul>
+        <p class="note">Always keep a proper watch, and know where your pilot's own Standby control is.</p>
+      </div>
+      <figure class="fig bare" aria-label="The working autopilot panel: rudder angle, heading, one and ten degree steps to port and starboard, and standby, auto and wind modes">
+        <div class="app" data-app="pilot"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="away">
+    <div class="band-in">
+      <div class="band-text">
+        <h2>Check on the boat from home</h2>
+        <p class="intro">If your boat runs a Signal K server, add the free Aelos Station plugin and pair it to your account. Your instruments are then a tap away, wherever you are.</p>
+        <ul class="points">
+          <li><div><strong>Encrypted on the boat</strong><span>Only your own devices can read the data.</span></div></li>
+          <li><div><strong>Your pages follow you</strong><span>Sign in and your pages and settings appear on your other devices.</span></div></li>
+          <li><div><strong>No account needed on board</strong><span>Signing in is only for remote viewing and sync. On the boat, Aelos works without it.</span></div></li>
+        </ul>
+        <p class="note">Remote viewing needs a Signal K server on board, such as a Victron Cerbo GX, with an internet connection.</p>
+      </div>
+      <figure class="fig" aria-label="Data travels encrypted from the Signal K server on the boat to Aelos on your phone at home">
+        <div class="link">
+          <div class="node"><span class="lab">On the boat</span><b>Signal K server</b><span>with Aelos Station</span></div>
+          <div class="wire"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="lab">Encrypted</span></div>
+          <div class="node"><span class="lab">At home</span><b>Aelos</b><span>on your phone or tablet</span></div>
+        </div>
+        <div class="app wide" data-app="tiles:tws,depth,house"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band soon" id="soon">
+    <div class="band-in">
+      <div class="band-text">
+        <h2>Next up: the anchor alarm</h2>
+        <p class="intro">Drop a mark, set a radius, and let Aelos watch your position through the night.</p>
+        <ul class="points">
+          <li><div><strong>See how she has swung</strong><span>A plot of your track around the anchor, with a chart underneath.</span></div></li>
+          <li><div><strong>An alarm you cannot miss</strong><span>It takes over the screen, and keeps watching while the phone is locked.</span></div></li>
+          <li><div><strong>Watching while you are ashore</strong><span>With Aelos Station on the boat, the watch keeps running when your phone leaves.</span></div></li>
+        </ul>
+      </div>
+      <figure class="fig bare" aria-label="Illustration of the anchor plot: a watch circle around the anchor, with the boat's track swinging inside it">
+        <div class="app wide" data-app="anchor"></div>
+        <div class="lab"><span>Anchor watch</span><span>Illustration</span></div>
+      </figure>
+    </div>
+    <ul class="soon-list">
+      <li><strong>Home screen widgets</strong><span>Your key readings on the iPhone home screen, and a Live Activity while you are underway.</span></li>
+      <li><strong>Apple Watch</strong><span>Gauge pages and complications on your wrist.</span></li>
+      <li><strong>Sail performance</strong><span>VMG and other readings for trimming and racing.</span></li>
+      <li><strong>Digital switching</strong><span>Lights and pumps from a tile, on boats with Signal K switching.</span></li>
+      <li><strong>Boat log</strong><span>Vessel specs, maintenance tracking and trips logged for you.</span></li>
+    </ul>
+    <p class="note soon-foot">These are in development and are not in the app yet. No dates yet.</p>
+  </section>
+
+  <section class="band close" id="get">
+    <div class="band-in">
+      <img class="icon" src="/img/aelos-icon.webp" width="72" height="72" alt="">
+      <h2>Get Aelos for iPhone and iPad</h2>
+      <div class="store">
+        <a class="store-btn" href="https://apps.apple.com/app/id6782714396" data-store="ios-close"><img src="/img/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
+        <span class="store-soon">Android coming soon.</span>
+      </div>
+      <p class="intro">Questions about your boat or your gateway? <a href="/support">Ask us</a>. Support email is read by the people who build the app.</p>
+      <ul class="reqs">
+        <li><b>iPhone and iPad</b>iOS 17 or iPadOS 17, or later</li>
+        <li><b>Android</b>Coming soon. Android 10 or later, phones and tablets</li>
+        <li><b>On the boat</b>A Wi-Fi gateway or server that shares your instrument data</li>
+      </ul>
+    </div>
+  </section>
+</main>
 <footer>
   <span>&copy; 2026 Pelorus Labs LLC</span>
   <nav aria-label="Footer"><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="https://peloruslabs.co">peloruslabs.co</a></nav>
 </footer>
-<script type="module" src="/js/showcase.js?v=7"></script>
+<script type="module" src="/js/showcase.js?v=40"></script>
+<script type="module" src="/js/home.js?v=40"></script>
 </body>
 </html>
