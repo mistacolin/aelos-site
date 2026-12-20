@@ -323,7 +323,7 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
   .band-in { grid-template-columns: minmax(0, 1fr); }
   .band.flip .band-text { order: 0; }
   #glance .fig, #pages .fig, #sync .fig, #boat .fig, #autopilot .fig, #away .fig { order: -1; }
-  .band:not(#glance) .band-in { row-gap: 1rem; } /* stacked: the round control already separates figure and headline */ /* figure above the text when stacked */
+  .band:not(#glance) .band-in { row-gap: 0.4rem; } /* stacked: the round control already separates figure and headline */ /* figure above the text when stacked */
   .hero-meta { pointer-events: none; }
 }
 @media (max-width: 30rem) {
