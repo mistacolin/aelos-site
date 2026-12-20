@@ -42,6 +42,8 @@ const READINGS = {
   ah: ['Ah Used', 'Ah', 1, () => (100 - soc()) * 2], // a 200 Ah bank, so it agrees with the SoC dial
   current: ['Current', 'A', 1, () => solar() - load()],
   rpm: ['RPM', '', 0, () => Math.round((1840 + 45 * Math.sin(performance.now() / 15000) + 12 * Math.sin(performance.now() / 2700)) / 10) * 10],
+  fuelp: ['Fuel', '%', 0, () => TANKS.fuel[2]()], // tank levels as plain number tiles
+  waterp: ['Water', '%', 0, () => TANKS.water[2]()],
   hdg: ['Heading', '°M', 0, (s) => s.hdg, pad3],
   awa: ['AWA', '°', 0, (s) => Math.abs(s.awa)],
 };
@@ -346,6 +348,65 @@ for (const app of document.querySelectorAll('.app[data-app]')) {
     else if (kind === 'anchor') anchorPlot(inner);
     else if (kind === 'dots') html(inner, 'ap-dots', '<i></i><i></i><i></i>');
   }
+}
+
+// Connecting to the boat (.feed): three kinds of source on the left, a 3x3 gauge panel on the
+// right. Each source lights up in turn, its line runs across, and its row of gauges fills in.
+for (const scene of document.querySelectorAll('.feed')) {
+  const ctl = scene.parentElement.querySelector('.build-ctl');
+  scene.querySelectorAll('.ap-grid > *').forEach((t, i) => { t.dataset.row = Math.floor(i / 3) + 1; t.style.setProperty('--i', i % 3); });
+  const all = ['s1', 's2', 's3'];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !ctl) {
+    scene.classList.add(...all);
+    if (ctl) ctl.hidden = true;
+    continue;
+  }
+  player(ctl, scene, [
+    [700, () => scene.classList.add('s1')],
+    [1700, () => scene.classList.add('s2')],
+    [1700, () => scene.classList.add('s3')],
+    [1300, () => {}],
+  ], () => scene.classList.remove(...all));
+}
+
+// The autopilot panel's demo: with the round control under it, the panel engages Auto, steps
+// the heading, switches to Wind and returns to Standby, as if someone were tapping it. The
+// commands go to the same simulated boat as a visitor's own taps, which still work.
+for (const panel of document.querySelectorAll('.ap-pilot')) {
+  const ctl = panel.closest('.fig')?.querySelector('.build-ctl');
+  if (!ctl) continue;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { ctl.hidden = true; continue; }
+  const mode = (m) => () => emit('cmd', { mode: m });
+  const steer = (d) => () => emit('cmd', { nudge: d });
+  player(ctl, panel, [
+    [700, mode('STANDBY')],
+    [900, mode('AUTO')],
+    [1400, steer(1)], [800, steer(1)],
+    [1200, steer(10)],
+    [1800, mode('WIND')],
+    [1500, steer(-1)], [800, steer(-1)],
+    [1800, mode('STANDBY')],
+    [500, () => {}],
+  ], mode('STANDBY'));
+}
+
+// Remote viewing (.relay): the boat's server on the left, an encrypted link, and a phone at
+// home on the right. The server lights up, the link runs across, and the gauges fill the phone.
+for (const scene of document.querySelectorAll('.relay')) {
+  const ctl = scene.parentElement.querySelector('.build-ctl');
+  scene.querySelectorAll('.ap-grid > *').forEach((t, i) => t.style.setProperty('--i', i));
+  const all = ['s1', 's2', 's3'];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !ctl) {
+    scene.classList.add(...all);
+    if (ctl) ctl.hidden = true;
+    continue;
+  }
+  player(ctl, scene, [
+    [700, () => scene.classList.add('s1')],
+    [800, () => scene.classList.add('s2')],
+    [1100, () => scene.classList.add('s3')],
+    [1900, () => {}],
+  ], () => scene.classList.remove(...all));
 }
 
 // Syncing between devices (.sync): a phone with a gauge page; a tablet slides out from behind

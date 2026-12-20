@@ -9,15 +9,15 @@
 <meta name="theme-color" content="#080b0f">
 <link rel="icon" href="/img/aelos-icon.webp" type="image/webp">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<script src="/js/theme.js?v=41"></script>
+<script src="/js/theme.js?v=51"></script>
 <!-- Google Fonts. To change the site's typefaces: put the families in the stylesheet link below
      (same link in every page), then name them in --display, --sans and --mono at the top of css/site.css. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=FAMILY:wght@400;600&display=swap"> -->
-<link rel="stylesheet" href="/css/site.css?v=41">
-<link rel="stylesheet" href="/css/showcase.css?v=41">
-<link rel="stylesheet" href="/css/home.css?v=41">
+<link rel="stylesheet" href="/css/site.css?v=51">
+<link rel="stylesheet" href="/css/showcase.css?v=51">
+<link rel="stylesheet" href="/css/home.css?v=51">
 <script>document.documentElement.classList.add('reveal-on')</script>
 </head>
 <body class="showcase home">
@@ -50,8 +50,8 @@
         <div class="body" id="body"></div>
 
         <div class="screen" id="screen" data-mode="STANDBY">
-          <!-- status bar + header -->
-          <div class="L status" style="--z:6"><span>9:41</span><span class="island"></span><span class="batt"><i></i></span></div>
+          <!-- status bar (island only: no clock or battery) + header -->
+          <div class="L status" style="--z:6"><span></span><span class="island"></span><span></span></div>
           <div class="L header" style="--z:22">
             <span class="wordmark">AELOS</span>
             <span class="chip"><i></i>Demo</span>
@@ -190,92 +190,87 @@
     </div>
   </section>
 
-  <section class="band" id="boat">
+  <section class="band flip" id="boat">
     <div class="band-in">
       <div class="band-text">
         <h2>The gateway you already have</h2>
-        <p class="intro">Aelos reads from the Wi-Fi gateway or server that is already on your boat's network. There is nothing new to install on board.</p>
-        <ul class="points">
-          <li><div><strong>Several sources at once</strong><span>If two of them report the same reading, Aelos picks the best one.</span></div></li>
-          <li><div><strong>Not on the list?</strong><span>If your gateway shares NMEA 0183 over TCP or UDP, it will very likely work.</span></div></li>
-        </ul>
+        <p class="intro">Connect over Wi-Fi to NMEA 0183, NMEA 2000 or Signal K, or several at once. Nothing new to install on board.</p>
       </div>
-      <figure class="fig" aria-label="The three kinds of data source Aelos supports, and the readings it shows">
-        <dl class="sources">
-          <div><dt>NMEA 0183</dt><dd><b>Over Wi-Fi, by TCP or UDP</b>Most Wi-Fi multiplexers and gateways</dd></div>
-          <div><dt>NMEA 2000</dt><dd><b>Through a Wi-Fi gateway on the backbone</b>Yacht Devices YDWG-02</dd></div>
-          <div><dt>Signal K</dt><dd><b>A Signal K server on the boat's network</b>Victron Cerbo GX</dd></div>
-        </dl>
-        <ul class="chips" aria-label="Readings"><li>Wind</li><li>Depth</li><li>Speed</li><li>Heading</li><li>GPS</li><li>Engine</li><li>Tanks</li><li>Batteries</li></ul>
+      <figure class="fig bare" aria-label="Animation of three data sources, NMEA 0183, NMEA 2000 and Signal K, each connecting in turn and filling a row of gauges: wind, depth and speed, then engine and tanks, then batteries">
+        <div class="feed">
+          <ul class="feed-src">
+            <li><b>NMEA 0183</b><small>Wi-Fi multiplexer, by TCP or UDP</small></li>
+            <li><b>NMEA 2000</b><small>Wi-Fi gateway, such as a Yacht Devices YDWG-02</small></li>
+            <li><b>Signal K</b><small>Server, such as a Victron Cerbo GX</small></li>
+          </ul>
+          <div class="feed-wire" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="app" data-app="grid:tws,depth,sog,rpm,fuelp,waterp,soc,batt,solar"></div>
+        </div>
+        <div class="build-ctl"><button type="button" data-state="pause" aria-label="Pause the animation">
+          <svg class="i-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 2.9v10.2a.7.7 0 0 0 1.07.6l8-5.1a.7.7 0 0 0 0-1.2l-8-5.1A.7.7 0 0 0 5 2.9z"/></svg>
+          <svg class="i-replay" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.7-3.85"/><path d="M13.4 1.9v3h-3"/></svg>
+        </button></div>
       </figure>
     </div>
   </section>
 
-  <section class="band flip" id="autopilot">
+  <section class="band" id="autopilot">
     <div class="band-in">
       <div class="band-text">
-        <h2>Autopilot, carefully</h2>
-        <p class="intro">Engage, stand by and adjust your heading from the phone, on Raymarine Evolution pilots and pilots driven through a Signal K server.</p>
-        <ul class="points">
-          <li><div><strong>Off until you turn it on</strong><span>Control is enabled per connection, by you.</span></div></li>
-          <li><div><strong>Every command is checked</strong><span>Aelos compares what it asked for with what the pilot reports back.</span></div></li>
-          <li><div><strong>Standby is one tap away</strong><span>Always on screen while the pilot is engaged.</span></div></li>
-        </ul>
-        <p class="note">Always keep a proper watch, and know where your pilot's own Standby control is.</p>
+        <h2>Steer from anywhere on board</h2>
+        <p class="intro">Engage, stand by and adjust your heading from your phone. Works with Raymarine Evolution and Signal K pilots, and stays off until you turn it on.</p>
       </div>
-      <figure class="fig bare" aria-label="The working autopilot panel: rudder angle, heading, one and ten degree steps to port and starboard, and standby, auto and wind modes">
+      <figure class="fig bare" aria-label="The working autopilot panel, playing a short demonstration: Auto is engaged, the heading is stepped by one and ten degrees, Wind mode is selected, then Standby">
         <div class="app" data-app="pilot"></div>
+        <div class="build-ctl"><button type="button" data-state="pause" aria-label="Pause the animation">
+          <svg class="i-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 2.9v10.2a.7.7 0 0 0 1.07.6l8-5.1a.7.7 0 0 0 0-1.2l-8-5.1A.7.7 0 0 0 5 2.9z"/></svg>
+          <svg class="i-replay" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.7-3.85"/><path d="M13.4 1.9v3h-3"/></svg>
+        </button></div>
       </figure>
     </div>
   </section>
 
-  <section class="band" id="away">
+  <section class="band flip" id="away">
     <div class="band-in">
       <div class="band-text">
         <h2>Check on the boat from home</h2>
-        <p class="intro">If your boat runs a Signal K server, add the free Aelos Station plugin and pair it to your account. Your instruments are then a tap away, wherever you are.</p>
-        <ul class="points">
-          <li><div><strong>Encrypted on the boat</strong><span>Only your own devices can read the data.</span></div></li>
-          <li><div><strong>Your pages follow you</strong><span>Sign in and your pages and settings appear on your other devices.</span></div></li>
-          <li><div><strong>No account needed on board</strong><span>Signing in is only for remote viewing and sync. On the boat, Aelos works without it.</span></div></li>
-        </ul>
-        <p class="note">Remote viewing needs a Signal K server on board, such as a Victron Cerbo GX, with an internet connection.</p>
+        <p class="intro">Battery holding? Wind picking up? With a Signal K server on board and the free Aelos Station plugin, your gauges reach your phone anywhere, encrypted end to end.</p>
       </div>
-      <figure class="fig" aria-label="Data travels encrypted from the Signal K server on the boat to Aelos on your phone at home">
-        <div class="link">
-          <div class="node"><span class="lab">On the boat</span><b>Signal K server</b><span>with Aelos Station</span></div>
-          <div class="wire"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="lab">Encrypted</span></div>
-          <div class="node"><span class="lab">At home</span><b>Aelos</b><span>on your phone or tablet</span></div>
+      <figure class="fig bare" aria-label="Animation of the Signal K server on the boat sending its readings, encrypted, over the internet to a phone at home, where the gauges fill in">
+        <div class="relay">
+          <div class="relay-end"><span>On the boat</span><div class="relay-box"><b>Signal K server</b><small>with Aelos Station</small></div></div>
+          <div class="relay-wire" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10a4.25 4.25 0 0 1 .25 8.5H7z"/><rect class="lock" x="9.7" y="11.6" width="4.6" height="3.5" rx="0.8"/><path class="lock" d="M10.7 11.6v-0.9a1.3 1.3 0 0 1 2.6 0v0.9"/></svg><span>Internet</span></div>
+          <div class="relay-end"><span>At home</span><div class="dev"><div class="dev-in">
+            <div class="app" data-app="grid:soc,batt,solar,depth@2x2,tws,current,fuel,water,ah,hdg,sog,stw,awa"></div>
+          </div></div></div>
         </div>
-        <div class="app wide" data-app="tiles:tws,depth,house"></div>
+        <div class="build-ctl"><button type="button" data-state="pause" aria-label="Pause the animation">
+          <svg class="i-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 2.9v10.2a.7.7 0 0 0 1.07.6l8-5.1a.7.7 0 0 0 0-1.2l-8-5.1A.7.7 0 0 0 5 2.9z"/></svg>
+          <svg class="i-replay" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.7-3.85"/><path d="M13.4 1.9v3h-3"/></svg>
+        </button></div>
       </figure>
     </div>
   </section>
 
   <section class="band soon" id="soon">
-    <div class="band-in">
-      <div class="band-text">
-        <h2>Next up: the anchor alarm</h2>
-        <p class="intro">Drop a mark, set a radius, and let Aelos watch your position through the night.</p>
-        <ul class="points">
-          <li><div><strong>See how she has swung</strong><span>A plot of your track around the anchor, with a chart underneath.</span></div></li>
-          <li><div><strong>An alarm you cannot miss</strong><span>It takes over the screen, and keeps watching while the phone is locked.</span></div></li>
-          <li><div><strong>Watching while you are ashore</strong><span>With Aelos Station on the boat, the watch keeps running when your phone leaves.</span></div></li>
-        </ul>
-      </div>
-      <figure class="fig bare" aria-label="Illustration of the anchor plot: a watch circle around the anchor, with the boat's track swinging inside it">
-        <div class="app wide" data-app="anchor"></div>
-        <div class="lab"><span>Anchor watch</span><span>Illustration</span></div>
-      </figure>
-    </div>
+    <h2 class="soon-head">More coming soon...</h2>
     <ul class="soon-list">
-      <li><strong>Home screen widgets</strong><span>Your key readings on the iPhone home screen, and a Live Activity while you are underway.</span></li>
-      <li><strong>Apple Watch</strong><span>Gauge pages and complications on your wrist.</span></li>
-      <li><strong>Sail performance</strong><span>VMG and other readings for trimming and racing.</span></li>
-      <li><strong>Digital switching</strong><span>Lights and pumps from a tile, on boats with Signal K switching.</span></li>
-      <li><strong>Boat log</strong><span>Vessel specs, maintenance tracking and trips logged for you.</span></li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M8.5 11h7M4 13a8 8 0 0 0 16 0"/></svg>
+        <strong>Anchor watch</strong>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9.2 6l.6-3h4.4l.6 3M9.2 18l.6 3h4.4l.6-3M12 9.8V12l1.5 1.2"/></svg>
+        <strong>Apple Watch</strong>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="18" height="8" rx="2.2"/></svg>
+        <strong>Home screen widgets</strong>
+      </li>
     </ul>
-    <p class="note soon-foot">These are in development and are not in the app yet. No dates yet.</p>
   </section>
 
   <section class="band close" id="get">
@@ -299,7 +294,7 @@
   <span>&copy; 2026 Pelorus Labs LLC</span>
   <nav aria-label="Footer"><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="https://peloruslabs.co">peloruslabs.co</a></nav>
 </footer>
-<script type="module" src="/js/showcase.js?v=41"></script>
-<script type="module" src="/js/home.js?v=41"></script>
+<script type="module" src="/js/showcase.js?v=51"></script>
+<script type="module" src="/js/home.js?v=51"></script>
 </body>
 </html>

@@ -60,11 +60,12 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
 /* ---------- 06 on the way ---------- */
 .soon .band-in { align-items: start; }
 .anchor-plot .lab { display: flex; justify-content: space-between; margin-top: 0.75rem; }
-.soon-list { max-width: 70rem; margin: clamp(2.5rem, 6vw, 4.5rem) auto 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0; border-top: 1px solid var(--line); }
-.soon-list li { padding: 1.5rem 1.5rem 1.5rem 0; display: grid; gap: 0.4rem; align-content: start; }
-.soon-list strong { font-weight: 600; }
-.soon-list span { color: var(--fog); font-size: 0.9375rem; }
-.soon-foot { max-width: 70rem; margin: 1rem auto 0; }
+.band .soon-head { max-width: 70rem; margin: 0 auto; }
+.soon-list { max-width: 70rem; margin: clamp(1.75rem, 4vw, 2.75rem) auto 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.soon-list li { padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 0.9rem; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.soon-list svg { width: 1.75rem; height: 1.75rem; flex: none; fill: none; stroke: var(--wind); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.soon-list strong { font-weight: 600; font-size: 1.0625rem; }
+.soon-foot { max-width: 70rem; margin: 1.25rem auto 0; }
 
 /* ---------- closing ---------- */
 .close .band-in { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 1.5rem; }
@@ -230,6 +231,49 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
 .reel-track { grid-column: 1 / -1; min-width: 0; }
 .reel .modes { margin: 0; justify-self: start; }
 /* the round play control under the page-building animation: pause, play or replay */
+/* connecting to the boat: source cards on the left, a wire from each, and the gauge panel.
+   --u is one design pixel of the panel (58% of the scene wide, 390 design px), so the cards
+   and wires line up with the panel's three rows of tiles. */
+.feed { container-type: inline-size; max-width: 34rem; margin: 0 auto; display: grid; grid-template-columns: 34% 8% 58%; --u: calc(58cqw / 390); }
+.feed-src, .feed-wire { display: grid; grid-template-rows: repeat(3, calc(115 * var(--u))); gap: calc(7.5 * var(--u)); padding: calc(15 * var(--u)) 0; margin: 0; list-style: none; }
+.feed-src li { box-sizing: border-box; display: grid; align-content: center; gap: 0.15rem; padding: 0 clamp(0.6rem, 2.6cqw, 1rem); border-radius: 14px; background: var(--surface); border: 1px solid var(--line); opacity: 0.4; transition: opacity 0.5s ease, border-color 0.5s ease; }
+.feed-src b { font-weight: 600; font-size: clamp(0.75rem, 2.9cqw, 0.9375rem); color: var(--chalk); white-space: nowrap; }
+.feed-src small { font-size: clamp(0.625rem, 2.2cqw, 0.75rem); color: var(--fog); line-height: 1.3; }
+.feed-wire i { align-self: center; height: 2px; background: var(--line); position: relative; }
+.feed-wire i::after { content: ""; position: absolute; inset: 0; background: var(--wind); transform-origin: left; scale: 0 1; transition: scale 0.6s ease; }
+.feed .app { box-shadow: 0 24px 48px var(--surface-shadow); border-radius: calc(26 * var(--u) * 1.6); }
+.feed .ap-grid > * { opacity: 0; scale: 0.6; transition: opacity 0.3s ease, scale 0.4s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.feed.s1 .feed-src li:nth-child(1), .feed.s2 .feed-src li:nth-child(2), .feed.s3 .feed-src li:nth-child(3) { opacity: 1; border-color: var(--wind); }
+.feed.s1 .feed-wire i:nth-child(1)::after, .feed.s2 .feed-wire i:nth-child(2)::after, .feed.s3 .feed-wire i:nth-child(3)::after { scale: 1 1; }
+.feed.s1 .ap-grid > [data-row="1"], .feed.s2 .ap-grid > [data-row="2"], .feed.s3 .ap-grid > [data-row="3"] { opacity: 1; scale: 1; transition-delay: calc(0.5s + var(--i) * 130ms); }
+@container (max-width: 24rem) { .feed-src small { display: none; } }
+.feed + .build-ctl { max-width: 34rem; }
+
+/* remote viewing: the boat's server, an encrypted link, and a phone at home */
+.relay { container-type: inline-size; max-width: 34rem; margin: 0 auto; display: grid; grid-template-columns: 30% 24% 36%; justify-content: center; align-items: center; }
+.relay-end { display: grid; gap: 0.6rem; justify-items: start; }
+.relay-end > span { font-size: 0.75rem; color: var(--fog); }
+.relay-box { box-sizing: border-box; width: 100%; display: grid; gap: 0.15rem; padding: clamp(0.7rem, 3cqw, 1.1rem) clamp(0.6rem, 2.6cqw, 1rem); border-radius: 14px; background: var(--surface); border: 1px solid var(--line); opacity: 0.4; transition: opacity 0.5s ease, border-color 0.5s ease; }
+.relay-box b { font-weight: 600; font-size: clamp(0.75rem, 2.9cqw, 0.9375rem); color: var(--chalk); }
+.relay-box small { font-size: clamp(0.625rem, 2.2cqw, 0.75rem); color: var(--fog); }
+.relay-wire { position: relative; height: 2px; background: var(--line); margin-top: 1.35rem; }
+.relay-wire::after { content: ""; position: absolute; inset: 0; background: var(--wind); transform-origin: left; scale: 0 1; transition: scale 0.9s ease; }
+.relay-wire svg { position: absolute; z-index: 1; left: 50%; top: 50%; translate: -50% -50%; box-sizing: content-box; width: clamp(2rem, 9cqw, 3rem); height: clamp(2rem, 9cqw, 3rem); padding: 0 0.3rem; background: var(--ink); fill: none; stroke: var(--fog); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.4s ease 0.4s; }
+.relay-wire svg .lock { stroke-width: 1; }
+.relay-wire span { position: absolute; left: 50%; top: calc(clamp(2rem, 9cqw, 3rem) / 2 + 0.2rem); translate: -50% 0; font-size: 0.6875rem; color: var(--fog); white-space: nowrap; }
+.relay .dev { position: relative; width: 100%; aspect-ratio: 9 / 18.6; padding: 1.2cqw; border-radius: 6cqw; }
+.relay .dev-in { border-radius: 4.9cqw; flex-direction: column; padding-top: 3.6cqw; }
+.relay .dev .app { flex: none; }
+.relay .ap-grid > * { opacity: 0; scale: 0.6; transition: opacity 0.3s ease, scale 0.4s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.relay.s1 .relay-box { opacity: 1; border-color: var(--wind); }
+.relay.s2 .relay-wire::after { scale: 1 1; }
+.relay.s2 .relay-wire svg { stroke: var(--wind); }
+.relay.s3 .ap-grid > * { opacity: 1; scale: 1; transition-delay: calc(var(--i) * 110ms); }
+@container (max-width: 24rem) {
+  .relay-box small { display: none; }
+}
+.relay + .build-ctl { max-width: 34rem; }
+
 /* syncing between devices: a phone in front, and a tablet that slides out from behind it */
 .sync { position: relative; aspect-ratio: 1.52; max-width: 34rem; margin: 0 auto; container-type: inline-size; }
 .dev { position: absolute; box-sizing: border-box; background: #0c0e11; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 24px 48px var(--surface-shadow); }
@@ -280,7 +324,7 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
 @media (max-width: 56rem) {
   .band-in { grid-template-columns: minmax(0, 1fr); }
   .band.flip .band-text { order: 0; }
-  #glance .fig, #pages .fig, #sync .fig { order: -1; } /* figure above the text when stacked */
+  #glance .fig, #pages .fig, #sync .fig, #boat .fig, #autopilot .fig, #away .fig { order: -1; } /* figure above the text when stacked */
   .hero-meta { pointer-events: none; }
 }
 @media (max-width: 30rem) {
