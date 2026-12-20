@@ -249,7 +249,7 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
 
 /* remote viewing: the boat's server, an encrypted link, and a phone at home */
 .relay { container-type: inline-size; max-width: 34rem; margin: 0 auto; display: grid; grid-template-columns: 30% 24% 36%; justify-content: center; align-items: center; }
-.relay-end { display: grid; gap: 0.6rem; justify-items: start; }
+.relay-end { display: grid; gap: 0.6rem; justify-items: start; align-content: start; grid-auto-rows: max-content; }
 .relay-end > span { font-size: 0.75rem; color: var(--fog); }
 .relay-box { box-sizing: border-box; width: 100%; display: grid; gap: 0.15rem; padding: clamp(0.7rem, 3cqw, 1.1rem) clamp(0.6rem, 2.6cqw, 1rem); border-radius: 14px; background: var(--surface); border: 1px solid var(--line); opacity: 0.4; transition: opacity 0.5s ease, border-color 0.5s ease; }
 .relay-box b { font-weight: 600; font-size: clamp(0.75rem, 2.9cqw, 0.9375rem); color: var(--chalk); }
@@ -259,7 +259,7 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
 .relay-wire svg { position: absolute; z-index: 1; left: 50%; top: 50%; translate: -50% -50%; box-sizing: content-box; width: clamp(2rem, 9cqw, 3rem); height: clamp(2rem, 9cqw, 3rem); padding: 0 0.3rem; background: var(--ink); fill: none; stroke: var(--fog); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.4s ease 0.4s; }
 .relay-wire svg .lock { stroke-width: 1; }
 .relay-wire span { position: absolute; left: 50%; top: calc(clamp(2rem, 9cqw, 3rem) / 2 + 0.2rem); translate: -50% 0; font-size: 0.6875rem; color: var(--fog); white-space: nowrap; }
-.relay .dev { position: relative; width: 100%; aspect-ratio: 9 / 18.6; padding: 1.2cqw; border-radius: 6cqw; }
+.relay .dev { position: relative; align-self: start; width: 36cqw; height: 74.4cqw; /* 9 by 18.6, the sync phone's shape, set outright so no browser stretches the frame to its row */ padding: 1.2cqw; border-radius: 6cqw; }
 .relay .dev-in { border-radius: 4.9cqw; flex-direction: column; padding-top: 3.6cqw; }
 .relay .dev .app { flex: none; }
 .relay .ap-grid > * { opacity: 0; scale: 0.6; transition: opacity 0.3s ease, scale 0.4s cubic-bezier(0.3, 1.5, 0.5, 1); }
