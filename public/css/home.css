@@ -296,9 +296,13 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
    the landscape tablet will take) with its first page filling the screen. On .s1 the frame
    turns to landscape; the row of pages turns the opposite way at the same rate, so the gauges
    stay upright the whole time, as they do on a real tablet. On .s2 the other pages appear. */
-.panes .dev { box-shadow: 0 0 44px var(--surface-shadow); transform: rotate(-90deg) scale(0.56); transition: transform 1.2s cubic-bezier(0.45, 0, 0.2, 1); will-change: transform; }
+.panes .dev { aspect-ratio: 1.61; /* every tablet on the page is this shape */ box-shadow: 0 0 44px var(--surface-shadow); transform: rotate(-90deg) scale(0.62); transition: transform 1.2s cubic-bezier(0.45, 0, 0.2, 1); will-change: transform; }
 .panes .dev-in { align-items: stretch; }
-.panes-row { flex: 1; min-width: 0; display: flex; align-items: center; transform: rotate(90deg) scale(1.62) translateX(33.333%); transition: transform 1.2s cubic-bezier(0.45, 0, 0.2, 1); will-change: transform; }
+/* the pages stretch to the screen's height: the gauge grids share it in five equal rows, and the wind page spreads its three parts */
+.panes .app-in { height: 100%; box-sizing: border-box; align-content: space-between; }
+.panes .app-in:has(> .ap-grid:only-child) { grid-template-rows: minmax(0, 1fr); align-content: stretch; }
+.panes .app-in > .ap-grid:only-child { grid-template-rows: repeat(5, minmax(0, 1fr)); grid-auto-rows: 0; }
+.panes-row { flex: 1; min-width: 0; display: flex; align-items: stretch; transform: rotate(90deg) scale(1.62) translateX(33.333%); transition: transform 1.2s cubic-bezier(0.45, 0, 0.2, 1); will-change: transform; }
 .panes-row .app:nth-child(n+2) { opacity: 0; transition: opacity 0.6s ease; }
 .panes.s1 .dev { transform: rotate(0deg) scale(1); }
 .panes.s1 .panes-row { transform: rotate(0deg) scale(1) translateX(0%); }

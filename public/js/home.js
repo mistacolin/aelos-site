@@ -5,7 +5,7 @@
 //    (css/home.css), and they show the same readings as the phone in the hero: showcase.js
 //    runs the simulation and publishes it on the feed in gaugekit.js.
 
-import { buildDial, el, pad3, polar, feed, emit, STBD, PORT } from './gaugekit.js?v=63';
+import { buildDial, el, pad3, polar, feed, emit, STBD, PORT } from './gaugekit.js?v=64';
 
 // ---------- reveal ----------
 const bands = document.querySelectorAll('.band');
