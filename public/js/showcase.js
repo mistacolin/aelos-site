@@ -1,9 +1,9 @@
 // Layered 3D showcase: a small sailing simulation drives the gauges, and a slow
 // camera drift (plus the pointer) tilts the phone so the depth layers separate.
 
-import { S, buildPanel } from './settings.js?v=65';
+import { S, buildPanel } from './settings.js?v=66';
 
-import { buildDial, rad, wrap360, pad3, STBD, PORT, feed, emit } from './gaugekit.js?v=65';
+import { buildDial, rad, wrap360, pad3, STBD, PORT, feed, emit } from './gaugekit.js?v=66';
 
 const $ = (id) => document.getElementById(id);
 const deg = (r) => (r * 180) / Math.PI;
@@ -103,6 +103,7 @@ function fit() {
   const scale = (Math.min(width / room, height / 1090, 1.15) * S.zoom).toFixed(4);
   rig.style.setProperty('--s', scale);
   stage.style.setProperty('--ps', scale); // lets the theme switch sit at the phone's corner
+  buildEdge(S.thick, Number(scale));
 }
 new ResizeObserver(fit).observe(stage);
 
@@ -115,13 +116,16 @@ stage.addEventListener('pointerleave', () => { look.tx = look.ty = 0; });
 
 // The phone's physical thickness, in px, independent of how far the UI layers float.
 // Slices sit at most 1.5px apart so the side wall reads as solid at any angle.
-let edgeBuilt = -1;
-function buildEdge(thickness) {
-  if (thickness === edgeBuilt) return;
-  edgeBuilt = thickness;
+let edgeBuilt = '';
+function buildEdge(thickness, scale) {
+  // Every slice is a phone-sized GPU layer. Thirty of them took more graphics memory than some
+  // Android phones allow a page, and the browser dropped parts of the phone. The lite build
+  // spaces them by how big the phone is drawn: five when it is phone-sized, ten at full size.
+  const count = Math.ceil(thickness / (lite() ? Math.max(1.5, 4.4 / scale) : 1.5));
+  if (`${thickness}/${count}` === edgeBuilt) return;
+  edgeBuilt = `${thickness}/${count}`;
   const body = $('body');
   for (const old of body.parentNode.querySelectorAll('.edge')) old.remove();
-  const count = Math.ceil(thickness / 1.5);
   for (let i = 1; i <= count; i++) {
     const slice = document.createElement('div');
     slice.className = i === count ? 'edge back' : 'edge';
@@ -134,7 +138,12 @@ function buildEdge(thickness) {
 // mirrored to turn it towards the text. The stacked (mobile) layout keeps the original angle.
 const wide = matchMedia('(min-width: 56.01rem)');
 const facing = () => (document.body.classList.contains('home') && wide.matches ? -1 : 1);
+// The home page builds the phone's side wall lite (see buildEdge) on touch screens and in the
+// stacked layout, where the phone is drawn small.
+const touch = matchMedia('(hover: none)');
+const lite = () => document.body.classList.contains('home') && (touch.matches || !wide.matches);
 wide.addEventListener('change', () => applySettings());
+touch.addEventListener('change', () => applySettings());
 
 // Settings that are plain CSS values are pushed onto the scene whenever the panel changes.
 function applySettings() {
@@ -142,7 +151,6 @@ function applySettings() {
     '--g-tiles': S.gTiles, '--g-pilot': S.gPilot, '--g-chrome': S.gChrome,
     '--rz': `${S.roll * facing()}deg`, '--shadow': S.shadow, '--sheen': S.sheen };
   for (const k in css) rig.style.setProperty(k, css[k]);
-  buildEdge(S.thick);
   stage.style.setProperty('--persp', `${S.persp}px`);
   stage.style.setProperty('--glow', S.glow);
   fit();
