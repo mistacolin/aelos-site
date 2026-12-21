@@ -58,7 +58,7 @@ While the app waits for store approval, the home page shows a waitlist form in p
   - Change the `www` `CNAME` to `mistacolin.github.io`.
 - [ ] Wait for GitHub to issue the certificate, then turn on "Enforce HTTPS" in the repo's Pages settings. `.app` domains only load over HTTPS, so the site will not open in a browser until the certificate exists.
 - [ ] **App Store links.** The download buttons (commented out in `public/index.html` while the waitlist is up) link to `https://apps.apple.com/app/id6782714396` (the ID is `ascAppId` in the app repo's `eas.json`), which will not resolve until the app is approved. Check both once it is.
-- [ ] **Privacy policy placeholders.** Three values are highlighted on `/privacy` (search `class="confirm"`): effective date, Supabase region, backup retention. Fill them before the privacy URL goes into App Store Connect or Play Console.
+- [x] **Privacy policy placeholders.** Filled 2026-12-21: effective date, Supabase region, backup retention. Update the effective date whenever the policy changes.
 - [ ] Build the real site, then remove the `noindex` meta tag from `public/index.html`.
 
 ## Rules
