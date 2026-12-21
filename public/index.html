@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aelos | Instruments for your sailboat</title>
-<meta name="description" content="Aelos turns your iPhone or iPad into sailing instruments: wind, depth, speed, heading and autopilot control. On the App Store now. Android is coming soon.">
+<meta name="description" content="Aelos turns your iPhone or iPad into sailing instruments: wind, depth, speed, heading and autopilot control. Coming soon to iPhone, iPad, and Android. Join the waitlist.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#080b0f">
 <link rel="icon" href="/img/aelos-icon.webp" type="image/webp">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<script src="/js/theme.js?v=66"></script>
+<script src="/js/theme.js?v=69"></script>
 <!-- Google Fonts. To change the site's typefaces: put the families in the stylesheet link below
      (same link in every page), then name them in --display, --sans and --mono at the top of css/site.css. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=FAMILY:wght@400;600&display=swap"> -->
-<link rel="stylesheet" href="/css/site.css?v=66">
-<link rel="stylesheet" href="/css/showcase.css?v=66">
-<link rel="stylesheet" href="/css/home.css?v=66">
+<link rel="stylesheet" href="/css/site.css?v=69">
+<link rel="stylesheet" href="/css/showcase.css?v=69">
+<link rel="stylesheet" href="/css/home.css?v=69">
 <script>document.documentElement.classList.add('reveal-on')</script>
 </head>
 <body class="showcase home">
@@ -27,10 +27,21 @@
     <img class="icon" src="/img/aelos-icon.webp" width="72" height="72" alt="">
     <h1>Aelos</h1>
     <p class="lede">Your boat's instruments, in your pocket.</p>
+    <!-- Launch: swap the waitlist form below for this download block.
     <div class="store">
       <a class="store-btn" href="https://apps.apple.com/app/id6782714396" data-store="ios-hero"><img src="/img/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
       <span class="store-soon">Android coming soon.</span>
     </div>
+    -->
+    <form class="wait" data-wait="hero" novalidate>
+      <label class="wait-label" for="wait-hero">Email address</label>
+      <div class="wait-row">
+        <input id="wait-hero" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+        <input class="wait-trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Join the waitlist</button>
+      </div>
+      <p class="wait-note" role="status">Coming soon to iPhone, iPad, and Android.</p>
+    </form>
   </div>
 
   <section class="stage" id="stage" aria-label="Animated preview of the Aelos gauges screen">
@@ -333,16 +344,28 @@
   <section class="band close" id="get">
     <div class="band-in">
       <img class="icon" src="/img/aelos-icon.webp" width="72" height="72" alt="">
+      <!-- Launch: swap the heading and waitlist form below for this download block.
       <h2>Get Aelos for iPhone and iPad</h2>
       <div class="store">
         <a class="store-btn" href="https://apps.apple.com/app/id6782714396" data-store="ios-close"><img src="/img/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
         <span class="store-soon">Android coming soon.</span>
       </div>
+      -->
+      <h2>Coming soon to iPhone, iPad, and Android</h2>
+      <form class="wait" data-wait="close" novalidate>
+        <label class="wait-label" for="wait-close">Email address</label>
+        <div class="wait-row">
+          <input id="wait-close" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+          <input class="wait-trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit">Join the waitlist</button>
+        </div>
+        <p class="wait-note" role="status"></p>
+      </form>
       <p class="intro">Questions about your boat or your gateway? <a href="/support">Ask us</a>. Support email is read by the people who build the app.</p>
       <ul class="reqs">
-        <li><b>iPhone and iPad</b>iOS 17 or iPadOS 17, or later</li>
+        <li><b>iPhone and iPad</b>Coming soon. iOS 17 or iPadOS 17, or later</li>
         <li><b>Android</b>Coming soon. Android 10 or later, phones and tablets</li>
-        <li><b>On the boat</b>A Wi-Fi gateway or server that shares your instrument data</li>
+        <li><b>On the boat</b>A Wi-Fi gateway such as the Yacht Devices YDWG-02, or any Signal K server. <a href="/support#gateways">See what works</a></li>
       </ul>
     </div>
   </section>
@@ -351,8 +374,9 @@
   <span>&copy; 2026 Pelorus Labs LLC</span>
   <nav aria-label="Footer"><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="https://peloruslabs.co">peloruslabs.co</a></nav>
 </footer>
-<script type="module" src="/js/showcase.js?v=66"></script>
-<script type="module" src="/js/home.js?v=66"></script>
+<script type="module" src="/js/showcase.js?v=69"></script>
+<script type="module" src="/js/home.js?v=69"></script>
+<script type="module" src="/js/waitlist.js?v=69"></script>
   <!-- Cloudflare Web Analytics: counts page views, no cookies. The token is public by design. -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "06710d2c6c914517a29385c564017620"}'></script>
 </body>

@@ -39,7 +39,17 @@ Then open http://127.0.0.1:4174. The dev server resolves `/page` to `page.html` 
 
 ## Hosting
 
-GitHub Pages, deployed by `.github/workflows/deploy.yml` on every push to `main`. The workflow publishes the `public/` folder as is. The custom domain `aelos.app` is set in the repo's Pages settings (not a `CNAME` file). DNS stays at GoDaddy.
+GitHub Pages, deployed by `.github/workflows/deploy.yml` on every push to `main`. The workflow publishes the `public/` folder as is. The custom domain `aelos.app` is set in the repo's Pages settings (not a `CNAME` file). DNS is at Cloudflare, which also sits in front of the site.
+
+## Waitlist
+
+While the app waits for store approval, the home page shows a waitlist form in place of the download buttons.
+
+- The forms (`public/js/waitlist.js`) post to `https://aelos.app/api/waitlist`.
+- That address is a Cloudflare Worker, `aelos-waitlist`, on the route `aelos.app/api/waitlist*`. Its source is `worker/waitlist.js`. GitHub Pages does not deploy it: after changing the file, upload it to the Worker in the Cloudflare dashboard (Workers & Pages, `aelos-waitlist`, Edit code) or with Wrangler.
+- Addresses go into the D1 database `aelos-waitlist`, table `waitlist` (`email`, `source`, `created_at`). To read the list, open the database in the Cloudflare dashboard (Storage & Databases, D1) and run `SELECT * FROM waitlist ORDER BY created_at`.
+- The local preview server answers the form without storing anything. An address containing `fail` gets an error, to try the error message.
+- At launch: in `public/index.html`, put back the two download blocks that are commented out next to the forms, restore the "On the App Store now" description, and email the list.
 
 ## To do before go-live
 
@@ -47,7 +57,7 @@ GitHub Pages, deployed by `.github/workflows/deploy.yml` on every push to `main`
   - Remove the two parked `A` records on `@`, then add four `A` records on `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
   - Change the `www` `CNAME` to `mistacolin.github.io`.
 - [ ] Wait for GitHub to issue the certificate, then turn on "Enforce HTTPS" in the repo's Pages settings. `.app` domains only load over HTTPS, so the site will not open in a browser until the certificate exists.
-- [ ] **The live site says the app is out before it is.** Pushed on 2026-12-20 at Colin's request, ahead of App Store approval. The store buttons link to `https://apps.apple.com/app/id6782714396` (the ID is `ascAppId` in the app repo's `eas.json`), which will not resolve until the app is approved. Check both buttons once it is.
+- [ ] **App Store links.** The download buttons (commented out in `public/index.html` while the waitlist is up) link to `https://apps.apple.com/app/id6782714396` (the ID is `ascAppId` in the app repo's `eas.json`), which will not resolve until the app is approved. Check both once it is.
 - [ ] **Privacy policy placeholders.** Three values are highlighted on `/privacy` (search `class="confirm"`): effective date, Supabase region, backup retention. Fill them before the privacy URL goes into App Store Connect or Play Console.
 - [ ] Build the real site, then remove the `noindex` meta tag from `public/index.html`.
 

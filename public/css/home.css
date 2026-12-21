@@ -71,6 +71,7 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
 /* ---------- closing ---------- */
 .close .band-in { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 1.5rem; }
 .close h2 { max-width: 16ch; }
+.close .wait { margin-bottom: 0.9rem; } /* room under the form now that no line of text follows it */
 .reqs { margin: 0.5rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.25rem 2.5rem; width: 100%; border-top: 1px solid var(--line); padding-top: 1.5rem; }
 .reqs li { display: grid; gap: 0.25rem; color: var(--fog); font-size: 0.9375rem; }
 .reqs b { font-family: var(--sans); font-weight: 400; font-size: 0.75rem; color: var(--chalk); }
@@ -404,4 +405,24 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
 .store-btn:focus-visible { outline: 2px solid var(--wind); outline-offset: 3px; }
 .store-soon { display: grid; gap: 0.15rem; font-size: 0.8125rem; color: var(--fog); }
 .store-soon b { font-family: var(--sans); font-weight: 400; font-size: 0.6875rem; color: var(--chalk); }
-@media (max-width: 56rem) { .home .copy .store { pointer-events: auto; } }
+@media (max-width: 56rem) { .home .copy .store, .home .copy .wait { pointer-events: auto; } }
+
+/* ---------- waitlist ---------- */
+.wait { margin-top: 1rem; width: 100%; max-width: min(26rem, 100vw - 3rem); }
+.wait-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wait-row { display: flex; gap: 0.5rem; padding: 0.3rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--surface); transition: border-color 0.15s ease; }
+.wait-row:focus-within { border-color: color-mix(in srgb, var(--chalk) 45%, var(--line)); }
+.wait input[type=email] { flex: 1; min-width: 0; padding: 0 0.7rem; border: 0; background: none; color: var(--chalk); font: inherit; font-size: 1rem; outline: none; }
+.wait input[type=email]::placeholder { color: color-mix(in srgb, var(--fog) 65%, transparent); }
+.wait-trap { position: absolute; left: -200vw; width: 1px; height: 1px; opacity: 0; }
+.wait button { flex: none; padding: 0.7rem 1.05rem; border: 0; border-radius: 0.65rem; background: var(--chalk); color: var(--ink); font: inherit; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: opacity 0.15s ease, translate 0.15s ease; }
+.wait button:hover { translate: 0 -1px; }
+.wait button:focus-visible { outline: 2px solid var(--wind); outline-offset: 2px; }
+.wait button:disabled { opacity: 0.55; cursor: default; translate: none; }
+.wait-note { margin: 0.7rem 0 0 0.2rem; font-size: 0.8125rem; line-height: 1.45; color: var(--fog); }
+.wait-note:empty { display: none; } /* the closing form has no line until it has something to say */
+.wait[data-state=error] .wait-note { color: #ff7a66; }
+[data-theme=light] .wait[data-state=error] .wait-note { color: #c0321c; }
+.wait[data-state=done] .wait-row { display: none; }
+.wait[data-state=done] .wait-note { margin-top: 0; padding: 0.85rem 1rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--surface); color: var(--chalk); font-size: 0.9375rem; }
+@media (max-width: 22rem) { .wait-row { flex-direction: column; } .wait input[type=email] { padding: 0.6rem 0.7rem; } }

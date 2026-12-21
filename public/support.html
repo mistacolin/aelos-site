@@ -9,14 +9,14 @@
 <link rel="canonical" href="https://aelos.app/support">
 <link rel="icon" href="/img/aelos-icon.webp" type="image/webp">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<script src="/js/theme.js?v=66"></script>
+<script src="/js/theme.js?v=69"></script>
 <!-- Google Fonts. To change the site's typefaces: put the families in the stylesheet link below
      (same link in every page), then name them in --display, --sans and --mono at the top of css/site.css. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=FAMILY:wght@400;600&display=swap"> -->
-<link rel="stylesheet" href="/css/site.css?v=66">
-<link rel="stylesheet" href="/css/doc.css?v=66">
+<link rel="stylesheet" href="/css/site.css?v=69">
+<link rel="stylesheet" href="/css/doc.css?v=69">
 </head>
 <body class="doc-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -65,9 +65,10 @@
       <tbody>
         <tr><td>NMEA 0183</td><td>Over Wi-Fi, by TCP or UDP</td><td>Most Wi-Fi multiplexers and gateways</td></tr>
         <tr><td>NMEA 2000</td><td>Through a Wi-Fi gateway on the backbone</td><td>Yacht Devices YDWG-02</td></tr>
-        <tr><td>Signal K</td><td>A Signal K server on the boat's network</td><td>Victron Cerbo GX</td></tr>
+        <tr><td>Signal K</td><td>A Signal K server on the boat's network</td><td>Any Signal K server, on a Victron Cerbo GX or a Raspberry Pi for example</td></tr>
       </tbody>
     </table>
+    <p>We test Aelos with a Yacht Devices YDWG-02 on NMEA 2000 and with Signal K servers. Signal K works the same whatever the server runs on.</p>
     <p>Several sources can feed the same display at once. If two of them report the same reading, Aelos picks the best one. If your gateway is not listed and shares NMEA 0183 over TCP or UDP, it will very likely work: add it as a connection with its address and port.</p>
 
     <h2 id="faq">Common questions</h2>
@@ -94,7 +95,8 @@
     </details>
     <details>
       <summary>Which autopilots can Aelos control?</summary>
-      <p>Raymarine Evolution pilots through an NMEA 2000 Wi-Fi gateway, and pilots driven through a Signal K server. Autopilot control is off until you turn it on for a connection. Always keep a proper watch, and know where your pilot's own Standby control is.</p>
+      <p>There are two ways. Through a Yacht Devices YDWG-02 on NMEA 2000, Aelos controls Raymarine Evolution pilots. Through a Signal K server, Aelos uses the server's autopilot plugin (<code>signalk-autopilot</code>), which has to be installed, and should work with any pilot that plugin supports.</p>
+      <p>Autopilot control is off until you turn it on for a connection. Always keep a proper watch, and know where your pilot's own Standby control is.</p>
     </details>
     <details>
       <summary>Can I see my instruments when I am away from the boat?</summary>

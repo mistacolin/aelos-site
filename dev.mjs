@@ -15,6 +15,13 @@ const types = {
 };
 
 createServer(async (req, res) => {
+  // The waitlist endpoint only exists on the live site. Here it answers without storing anything,
+  // so the form can be tried: an address containing "fail" gets an error.
+  if (req.method === 'POST' && req.url === '/api/waitlist') {
+    let body = ''; for await (const chunk of req) body += chunk;
+    res.writeHead(body.includes('fail') ? 500 : 200, { 'content-type': 'application/json' });
+    return res.end('{"ok":true}');
+  }
   const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
   const candidates = path.endsWith('/') ? [path + 'index.html'] : [path, path + '.html'];
   for (const c of candidates) {
