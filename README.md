@@ -27,7 +27,7 @@ The phone's hardware stays dark whatever the screen shows, and the `/showcase` c
 
 ## Cache busting
 
-GitHub Pages lets browsers keep each file for ten minutes, so after a deploy a visitor can get the new HTML with an old stylesheet or script. The pages link their CSS and JS with a `?v=N` suffix to prevent that. When you change any file in `public/css` or `public/js`, raise the number in every HTML file in `public/`.
+GitHub Pages lets browsers keep each file for ten minutes, so after a deploy a visitor can get the new HTML with an old stylesheet or script. The pages link their CSS and JS with a `?v=N` suffix to prevent that. When you change any file in `public/css` or `public/js`, raise the number in every HTML file in `public/` and in the `import` lines of `public/js/home.js` and `public/js/showcase.js`. Keep it the same number everywhere: the two scripts share `gaugekit.js`, and a different suffix would load it twice and split the gauge feed.
 
 ## Preview locally
 
