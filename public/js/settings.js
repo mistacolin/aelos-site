@@ -9,14 +9,14 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const SCHEMA = [
   { title: 'Camera', open: true, items: [
     ['drift', 'Drift', !reducedMotion],
-    ['yaw', 'Yaw', -70, 70, 0.5, -26.5, '°'],
+    ['yaw', 'Yaw', -70, 70, 0.5, -20, '°'],
     ['pitch', 'Pitch', -50, 60, 0.5, 6, '°'],
     ['roll', 'Roll', -45, 45, 0.5, 5, '°'],
     ['yawSwing', 'Yaw swing', 0, 60, 0.5, 0, '°'],
     ['pitchSwing', 'Pitch swing', 0, 30, 0.5, 0, '°'],
     ['yawPeriod', 'Yaw period', 3, 90, 0.5, 21, 's'],
     ['pitchPeriod', 'Pitch period', 3, 90, 0.5, 28, 's'],
-    ['pointer', 'Pointer pull', 0, 3, 0.05, 1, '×'],
+    ['pointer', 'Pointer pull', 0, 3, 0.05, 0.5, '×'],
     ['persp', 'Lens distance', 400, 5000, 50, 1500, 'px'],
     ['zoom', 'Zoom', 0.4, 1.8, 0.01, 1, '×'],
   ] },

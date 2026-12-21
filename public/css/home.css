@@ -326,6 +326,8 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
   .band:not(#glance) .band-in { row-gap: 0.4rem; } /* stacked: the round control already separates figure and headline */ /* figure above the text when stacked */
   .hero-meta { pointer-events: none; }
 }
+/* stacked, wider than a phone: drop the copy 50px so the icon clears the phone's lower corner */
+@media (min-width: 26.51rem) and (max-width: 56rem) { .home .copy { padding-top: 50px; } }
 @media (max-width: 30rem) {
   .link { grid-template-columns: 1fr; }
   .wire { grid-template-columns: 1fr auto 1fr; align-items: center; min-width: 0; }
