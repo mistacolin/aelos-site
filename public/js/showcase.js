@@ -1,9 +1,9 @@
 // Layered 3D showcase: a small sailing simulation drives the gauges, and a slow
 // camera drift (plus the pointer) tilts the phone so the depth layers separate.
 
-import { S, buildPanel } from './settings.js?v=61';
+import { S, buildPanel } from './settings.js?v=63';
 
-import { buildDial, rad, wrap360, pad3, STBD, PORT, feed, emit } from './gaugekit.js?v=61';
+import { buildDial, rad, wrap360, pad3, STBD, PORT, feed, emit } from './gaugekit.js?v=63';
 
 const $ = (id) => document.getElementById(id);
 const deg = (r) => (r * 180) / Math.PI;

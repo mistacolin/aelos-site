@@ -5,7 +5,7 @@
 //    (css/home.css), and they show the same readings as the phone in the hero: showcase.js
 //    runs the simulation and publishes it on the feed in gaugekit.js.
 
-import { buildDial, el, pad3, polar, feed, emit, STBD, PORT } from './gaugekit.js?v=61';
+import { buildDial, el, pad3, polar, feed, emit, STBD, PORT } from './gaugekit.js?v=63';
 
 // ---------- reveal ----------
 const bands = document.querySelectorAll('.band');
@@ -46,6 +46,14 @@ const READINGS = {
   waterp: ['Water', '%', 0, () => TANKS.water[2]()],
   hdg: ['Heading', '°M', 0, (s) => s.hdg, pad3],
   awa: ['AWA', '°', 0, (s) => Math.abs(s.awa)],
+  // more readings for the wide tablet pages
+  vmg: ['VMG', 'kt', 1, (s) => s.stw * 0.78],
+  temp: ['Sea Temp', '°F', 1, () => 64.2 + 0.4 * Math.sin(performance.now() / 41000)],
+  coolant: ['Coolant', '°F', 0, () => 181 + 3 * Math.sin(performance.now() / 30000)],
+  oil: ['Oil', 'psi', 0, () => 52 + 2 * Math.sin(performance.now() / 21000 + 1)],
+  hours: ['Engine Hours', 'h', 1, () => 1284.6],
+  load: ['DC Load', 'A', 1, () => load()],
+  alt: ['Alternator', 'A', 0, () => 38 + 4 * Math.sin(performance.now() / 17000 + 2)],
 };
 const show = (key, v) => (READINGS[key][4] ? READINGS[key][4](v) : v.toFixed(READINGS[key][2]));
 const extremes = {};
@@ -423,6 +431,22 @@ for (const scene of document.querySelectorAll('.sync')) {
     [700, () => scene.classList.add('s1')],
     [1000, () => scene.classList.add('s2')],
     [1800, () => {}],
+  ], () => scene.classList.remove('s1', 's2'));
+}
+
+// Pages side by side (.panes): a tablet held upright with one page turns to landscape, and two
+// more pages appear beside the first. Plays once when scrolled to, with the round control.
+for (const scene of document.querySelectorAll('.panes')) {
+  const ctl = scene.parentElement.querySelector('.build-ctl');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !ctl) {
+    scene.classList.add('s1', 's2');
+    if (ctl) ctl.hidden = true;
+    continue;
+  }
+  player(ctl, scene, [
+    [1500, () => scene.classList.add('s1')],
+    [1250, () => scene.classList.add('s2')],
+    [1300, () => {}],
   ], () => scene.classList.remove('s1', 's2'));
 }
 

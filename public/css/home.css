@@ -19,6 +19,7 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
   gap: clamp(2.5rem, 6vw, 6rem); align-items: center;
 }
 .band.flip .band-text { order: 2; }
+@media (min-width: 56.01rem) { #split .band-in { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } } /* figure on the left here: give it the wide column, so this tablet is the size of the others */
 .band-text { display: grid; gap: 1.25rem; justify-items: start; }
 
 .idx { margin: 0; display: flex; gap: 0.75rem; align-items: baseline; font-family: var(--sans); font-size: 0.75rem; color: var(--fog); }
@@ -287,6 +288,39 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
 .sync .tablet .ap-grid > * { opacity: 0; scale: 0.6; transition: opacity 0.3s ease, scale 0.4s cubic-bezier(0.3, 1.5, 0.5, 1); }
 .sync.s2 .tablet .ap-grid > * { opacity: 1; scale: 1; transition-delay: calc(var(--i) * 110ms); }
 .sync + .build-ctl { max-width: 34rem; }
+/* ---------- larger displays: pages side by side (.panes) and Split View beside a chart (.splitview) ---------- */
+.panes, .splitview { container-type: inline-size; max-width: 34rem; margin: 0 auto; }
+.panes .dev, .splitview .dev { position: relative; width: 100%; padding: 1.7cqw; border-radius: 3.4cqw; }
+.panes .dev-in, .splitview .dev-in { border-radius: 1.8cqw; }
+/* The tablet starts upright (the frame turned a quarter and drawn smaller, so it fits the space
+   the landscape tablet will take) with its first page filling the screen. On .s1 the frame
+   turns to landscape; the row of pages turns the opposite way at the same rate, so the gauges
+   stay upright the whole time, as they do on a real tablet. On .s2 the other pages appear. */
+.panes .dev { box-shadow: 0 0 44px var(--surface-shadow); transform: rotate(-90deg) scale(0.56); transition: transform 1.2s cubic-bezier(0.45, 0, 0.2, 1); will-change: transform; }
+.panes .dev-in { align-items: stretch; }
+.panes-row { flex: 1; min-width: 0; display: flex; align-items: center; transform: rotate(90deg) scale(1.62) translateX(33.333%); transition: transform 1.2s cubic-bezier(0.45, 0, 0.2, 1); will-change: transform; }
+.panes-row .app:nth-child(n+2) { opacity: 0; transition: opacity 0.6s ease; }
+.panes.s1 .dev { transform: rotate(0deg) scale(1); }
+.panes.s1 .panes-row { transform: rotate(0deg) scale(1) translateX(0%); }
+.panes.s2 .panes-row .app { opacity: 1; }
+.panes.s2 .panes-row .app:nth-child(3) { transition-delay: 0.25s; }
+@media (prefers-reduced-motion: reduce) { .panes .dev, .panes-row, .panes-row .app { transition: none; } }
+.panes + .build-ctl { max-width: 34rem; }
+.splitview .dev { aspect-ratio: 1.61; } /* the same shape as the tablet in the sync section */
+.splitview .dev-in { align-items: stretch; }
+.splitview .chart { flex: 2.25; min-width: 0; position: relative; }
+.splitview .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.splitview .app { flex: 1; align-self: center; }
+.splitview .grip { flex: none; width: 1.5cqw; background: #0c0e11; position: relative; }
+.splitview .grip::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0.6cqw; height: 6cqw; border-radius: 1cqw; translate: -50% -50%; background: rgba(255, 255, 255, 0.45); }
+/* a generic paper-style chart: the same colours in every theme, as a chart app would show it */
+.chart .c-deep { fill: #f4f8fa; } .chart .c-mid { fill: #dcedf5; } .chart .c-shoal { fill: #b9dcec; } .chart .c-land { fill: #ecdfb4; stroke: #9a8a58; stroke-width: 1; }
+.chart .c-line { fill: none; stroke: #8fb4c6; stroke-width: 0.8; }
+.chart .c-num text { font-family: var(--sans); font-size: 9px; fill: #5c6f7a; text-anchor: middle; }
+.chart .c-route { fill: none; stroke: #c2338b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+.chart .c-wpt circle { fill: #fff; stroke: #c2338b; stroke-width: 1.6; }
+.chart .c-buoy circle { stroke: #1d2327; stroke-width: 0.8; } .chart .c-buoy .r { fill: #d6473c; } .chart .c-buoy .g { fill: #3c9b5a; }
+.chart .c-head { stroke: #1d2327; stroke-width: 1.2; } .chart .c-boat { fill: #1d2327; stroke: #fff; stroke-width: 1; }
 .build-ctl { max-width: 24rem; margin: 0.9rem auto 0; display: flex; justify-content: flex-end; opacity: 0; transition: opacity 0.4s ease; }
 .build-ctl.on { opacity: 1; }
 .build-ctl button { width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; color: var(--chalk); background: color-mix(in srgb, var(--chalk) 12%, transparent); transition: background 0.2s ease; }
@@ -322,9 +356,10 @@ main.page { min-width: 0; display: block; padding: 0; max-width: none; margin: 0
 @media (max-width: 56rem) {
   .band-in { grid-template-columns: minmax(0, 1fr); }
   .band.flip .band-text { order: 0; }
-  #glance .fig, #pages .fig, #sync .fig, #boat .fig, #autopilot .fig, #away .fig { order: -1; }
+  #glance .fig, #pages .fig, #sync .fig, #wide .fig, #split .fig, #boat .fig, #autopilot .fig, #away .fig { order: -1; }
   .band:not(#glance) .band-in { row-gap: 0.4rem; } /* stacked: the round control already separates figure and headline */ /* figure above the text when stacked */
   .hero-meta { pointer-events: none; }
+  #split .fig { margin-bottom: 2rem; } /* no round control under this figure, so give the headline the same breathing room */
 }
 /* stacked, wider than a phone: drop the copy 50px so the icon clears the phone's lower corner */
 @media (min-width: 26.51rem) and (max-width: 56rem) {
