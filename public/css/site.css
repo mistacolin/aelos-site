@@ -84,3 +84,14 @@ footer {
 }
 footer a { color: var(--fog); }
 footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+/* Sign in to the web viewer (my.aelos.app). A quiet outlined pill: it is for people
+   who already have an Aelos Station, and must not compete with the page's main action. */
+.signin { display: inline-block; padding: 0.5rem 0.9rem; border: 1px solid var(--line); border-radius: 99px; font-size: 0.875rem; line-height: 1; text-decoration: none; color: var(--fog); white-space: nowrap; }
+.signin:hover { color: var(--chalk); border-color: var(--fog); }
+.signin:focus-visible { outline: 2px solid var(--wind); outline-offset: 2px; }
+/* On a phone the hero image runs under this corner, so the pill carries its own backing. */
+.home > .signin { position: absolute; z-index: 5; background: color-mix(in srgb, var(--ink) 78%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); top: max(1rem, env(safe-area-inset-top)); right: max(1.25rem, env(safe-area-inset-right)); }
+.top nav .signin { padding: 0.5rem 0.9rem; border: 1px solid var(--line); align-self: center; }
+.top nav .signin:hover { border-color: var(--fog); }
+@media (max-width: 30rem) { .signin span { display: none; } }
